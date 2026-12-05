@@ -465,6 +465,16 @@ window.SSD = window.SSD || {};
     return { t: days, c };
   }
 
+  /* data.json is refreshed daily by the GitHub Action (same origin, so no CORS problems) */
+  async function fetchSnapshot() {
+    try {
+      const r = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.series && j.series[S.BENCH] ? j : null;
+    } catch (e) { return null; }
+  }
+
   async function loadAll(force, onProgress, extra) {
     const syms = requiredSymbols(extra);
     const cache = readCache();
@@ -474,6 +484,14 @@ window.SSD = window.SSD || {};
     const todo = (force || !fresh) ? syms : syms.filter(s => !series.has(s));
 
     if (todo.length) {
+      const snap = await fetchSnapshot();
+      if (snap) {
+        Object.entries(snap.series).forEach(([k, v]) => series.set(k, v));
+        const extras = (extra || []).filter(s => !series.has(s));
+        await pool(extras, 4, async s => { const r = await fetchSeries(s); if (r) series.set(s, r); });
+        writeCache(series, snap.ts);
+        return { series, demo: false, updated: snap.ts };
+      }
       const probe = await fetchSeries(S.BENCH);                // fail fast if the network/proxies are blocked
       if (!probe) {
         demo = true;
