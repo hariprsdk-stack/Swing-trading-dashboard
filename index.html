@@ -201,6 +201,131 @@ h3{font-size:14px;font-weight:600;color:var(--mut)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* ================= v2 additions ================= */
+:root{--violet:#c084fc}
+body.noscroll{overflow:hidden}
+.bell{position:relative}
+.bell svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bell.on{background:var(--panel2)}
+#badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:var(--down);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+#badge[hidden]{display:none}
+.nav{flex-wrap:nowrap}
+.nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;min-width:0}
+.nm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm:hover b{color:var(--accent)}
+.nm.big b{font-size:19px;margin:6px 0 2px;white-space:normal}
+.nm.rn{flex:1}
+.srow{cursor:pointer}.srow:hover{border-color:var(--accent)}
+.star{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px;flex:none}
+.star.on{color:var(--mid)}
+.star:hover{background:var(--panel2)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:17px;line-height:1;border-radius:8px;padding:6px 8px}
+.x:hover{color:var(--text);background:var(--panel2)}
+
+/* generic table rows */
+.thead,.trow{display:grid;grid-template-columns:var(--cols);gap:12px;align-items:center}
+.thead{padding:0 14px 6px;color:var(--mut);font-size:12.5px;font-weight:600}
+.trow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:6px}
+.idea .thead{padding:0 0 6px;border-bottom:1px solid var(--line)}
+.idea .trow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}
+.idea .trow:last-child{border-bottom:0}
+.c.first{display:flex;align-items:center;gap:6px;justify-content:space-between;min-width:0}
+.c.first .nm{flex:1}
+.c.rank.xs{color:var(--mut);font-weight:600}
+.c.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.tag.up{color:var(--up)}.tag.mid{color:var(--mid)}.tag.down{color:var(--down)}
+.more{text-align:center;padding:10px}
+.idea header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.list .c.score{min-width:0}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip2{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--mut);font-size:13.5px}
+.chip2.on{color:var(--text);background:var(--panel2);border-color:var(--accent)}
+
+/* breadth */
+.mb{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);padding:3px 0}
+.mb i{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.mb u{display:block;height:100%;background:var(--accent);text-decoration:none}
+.mb b{color:var(--text);text-align:right}
+
+/* rotation chart */
+.g2rot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.rotbox{padding:10px}
+svg.rot{width:100%;height:auto;display:block;touch-action:manipulation}
+.rot .axis{stroke:var(--line);stroke-width:1}
+.rot .ql{font-size:11px;font-weight:700}
+.rot .al{font-size:9.5px;fill:var(--mut)}
+.rot .dl{font-size:9.5px;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.rot .dl.sel{font-weight:700;font-size:10.5px}
+.rot g[data-sel]{cursor:pointer}
+.path{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#rotpick{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:4px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(3,7,15,.7);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.modal{align-items:center}.sheet{border-radius:18px;max-height:88vh}}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.mh h2{font-size:19px}
+.mp{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.mp b{font-size:26px}
+.cht{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 4px}
+.cht-svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none}
+.cht-svg .gl{stroke:var(--line);stroke-width:1}.cht-svg .gl.dash{stroke-dasharray:3 3}
+.cht-svg .tk{font-size:9.5px;fill:var(--mut)}
+.cht-svg .ln{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.cht-svg .ln.p{stroke:var(--accent);stroke-width:2}.cht-svg .ln.s20{stroke:var(--mid);stroke-width:1.2}.cht-svg .ln.s50{stroke:var(--violet);stroke-width:1.2}.cht-svg .ln.r{stroke:var(--text);stroke-width:1.2;opacity:.85}
+.cht-svg .area{fill:var(--accent);opacity:.1}
+.cht-svg .xh{stroke:var(--text);stroke-width:1;stroke-dasharray:2 2}
+.ro{min-height:34px;color:var(--mut);font-size:12.5px;margin:10px 0 6px}.ro b{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.st{background:var(--panel2);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.st span{color:var(--mut);font-size:12px}.st b{font-size:14.5px}
+.st b.up{color:var(--up)}.st b.down{color:var(--down)}.st b.mid{color:var(--mid)}
+.mf{display:flex;gap:8px;margin-top:14px}.mf .btn{flex:1}
+.eform{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.eform label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px}
+.eform input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+.modal .seg{margin-bottom:10px}
+
+/* alerts */
+.alerts{gap:4px}
+.gh{margin:12px 0 4px}
+.alert{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;width:100%}
+.alert.new{border-color:var(--accent);background:var(--panel2)}
+.ai{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--bg)}
+.ai.sector{color:var(--accent)}.ai.watch{color:var(--mid)}.ai.breakout{color:var(--up)}
+.rules{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;cursor:pointer;color:var(--text)}
+.rule input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:1px}
+
+.add input[list]{text-transform:uppercase}
+select{color-scheme:dark}
+
+@media (max-width:959px){
+  .nav a{min-width:0}
+  .nav .ls{font-size:10.5px}
+  .nav svg{width:20px;height:20px}
+  .g2rot{grid-template-columns:1fr}
+}
+@media (max-width:759px){
+  .thead{display:none}
+  .trow{grid-template-columns:repeat(3,1fr);gap:10px 8px;padding:12px}
+  .trow>.c.first{grid-column:1/-1}
+  .trow>.c.tags{grid-column:1/-1}
+  .trow>.c.rank{display:none}
+  .trow>.c[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);font-weight:500}
+  .trow>.c.score{grid-column:auto}
+  .trow>.x{grid-column:3;grid-row:1;justify-self:end}
+  .idea .trow{padding:12px 0}
+  .mb{grid-template-columns:110px 1fr 38px}
+  .alert{padding:11px 12px}
+}
+
 </style>
 </head>
 <body>
@@ -214,11 +339,16 @@ h3{font-size:14px;font-weight:600;color:var(--mut)}
     <a href="#/sectors" data-r="sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lf">Sector Strength</span><span class="ls">Sectors</span></a>
     <a href="#/rotation" data-r="rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span class="lf">Sector Rotation</span><span class="ls">Rotation</span></a>
     <a href="#/ideas" data-r="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lf">Stock Ideas</span><span class="ls">Ideas</span></a>
-    <a href="#/watchlist" data-r="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span class="lf">Watchlist</span><span class="ls">Watchlist</span></a>
+    <a href="#/stocks" data-r="stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lf">Stocks</span><span class="ls">Stocks</span></a>
+    <a href="#/etfs" data-r="etfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg><span class="lf">ETFs</span><span class="ls">ETFs</span></a>
+    <a href="#/watchlist" data-r="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span class="lf">Watchlist</span><span class="ls">Watch</span></a>
   </nav>
   <div class="tools">
     <span id="src" class="chip" hidden></span>
     <span id="stamp" class="stamp"></span>
+    <button id="bell" class="btn icon bell" aria-label="Alerts" title="Alerts">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span id="badge" hidden></span>
+    </button>
     <button id="refresh" class="btn icon" aria-label="Refresh data" title="Refresh data">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></svg>
     </button>
@@ -228,6 +358,7 @@ h3{font-size:14px;font-weight:600;color:var(--mut)}
 <div id="banner" class="banner" hidden></div>
 <main id="view" tabindex="-1"></main>
 <footer class="foot">For education only. Not investment advice. Data from Yahoo Finance, end-of-day, may be delayed or incomplete.</footer>
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -292,33 +423,55 @@ window.SSD = window.SSD || {};
 
 </script>
 <script>
-/* Indicators, Strength Score and rotation logic. Pure functions, no DOM. */
+/* Indicators, Strength Score, rotation and setup logic. Pure functions, no DOM. */
 window.SSD = window.SSD || {};
 (function (S) {
   const clip = v => Math.max(0, Math.min(100, v));
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 
-  function rsi(c, n = 14) {                      // Wilder's RSI
-    if (c.length < n + 1) return null;
+  function rsiArr(c, n = 14) {                      // Wilder's RSI, one value per bar
+    const out = new Array(c.length).fill(null);
+    if (c.length < n + 1) return out;
     let g = 0, l = 0;
     for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; d >= 0 ? g += d : l -= d; }
     g /= n; l /= n;
+    const val = () => l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    out[n] = val();
     for (let i = n + 1; i < c.length; i++) {
       const d = c[i] - c[i - 1];
       g = (g * (n - 1) + Math.max(d, 0)) / n;
       l = (l * (n - 1) + Math.max(-d, 0)) / n;
+      out[i] = val();
     }
-    return l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    return out;
   }
-  const sma = (c, n) => c.length < n ? null : c.slice(-n).reduce((a, b) => a + b, 0) / n;
+  function smaArr(c, n) {
+    const out = new Array(c.length).fill(null);
+    let s = 0;
+    for (let i = 0; i < c.length; i++) { s += c[i]; if (i >= n) s -= c[i - n]; if (i >= n - 1) out[i] = s / n; }
+    return out;
+  }
+  const rsi = (c, n = 14) => { const a = rsiArr(c, n); return a[a.length - 1]; };
+  const sma = (c, n) => c.length < n ? null : mean(c.slice(-n));
   const ret = (c, n) => c.length > n ? (c[c.length - 1] / c[c.length - 1 - n] - 1) * 100 : null;
+  const cut = (ser, n) => n <= 0 ? ser : { t: ser.t.slice(0, -n), c: ser.c.slice(0, -n), v: ser.v ? ser.v.slice(0, -n) : null, o: ser.o };
 
   function metrics(ser, bm) {
-    const c = ser.c, last = c[c.length - 1];
+    const c = ser.c, n = c.length, last = c[n - 1], v = ser.v;
+    const win = c.slice(-252), prior = c.slice(-252, -1);
     const m = {
       last, rsi: rsi(c), sma20: sma(c, 20), sma50: sma(c, 50), sma200: sma(c, 200),
-      r1d: ret(c, 1), r1w: ret(c, 5), r1m: ret(c, 21), r3m: ret(c, 63),
-      r1y: (c[c.length - 1] / c[0] - 1) * 100
+      r1d: ret(c, 1), r1w: ret(c, 5), r1m: ret(c, 21), r3m: ret(c, 63), r1y: n > 240 ? ret(c, n - 1) : null,
+      hi52: Math.max(...win), lo52: Math.min(...win)
     };
+    m.distHi = (last / m.hi52 - 1) * 100;
+    m.newHigh = prior.length > 40 && last >= Math.max(...prior);
+    m.newLow = prior.length > 40 && last <= Math.min(...prior);
+    m.volRatio = null;
+    if (v && v.length === n && n > 25) {
+      const avg = mean(v.slice(-21, -1));
+      if (avg > 0 && v[n - 1] > 0) m.volRatio = v[n - 1] / avg;
+    }
     m.trend = (m.sma20 && m.sma50)
       ? (last > m.sma20 && m.sma20 > m.sma50 ? 'Uptrend' : last < m.sma20 && m.sma20 < m.sma50 ? 'Downtrend' : 'Sideways')
       : 'Sideways';
@@ -327,8 +480,8 @@ window.SSD = window.SSD || {};
     return m;
   }
 
-  /* Strength Score /100  =  RSI 30% + 1M 30% + 3M 20% + RS vs Nifty 20%
-     Each part is scaled to 0-100:  RSI 30..70 | 1M -10..+10% | 3M -20..+20% | RS -10..+10 pp */
+  /* Strength Score /100 = RSI 30% + 1M 30% + 3M 20% + RS vs Nifty 20%.
+     Each part scaled 0-100:  RSI 30..70 | 1M -10..+10% | 3M -20..+20% | RS -10..+10 pp */
   function score(m) {
     const a = clip(((m.rsi ?? 50) - 30) / 40 * 100);
     const b = clip(((m.r1m ?? 0) + 10) / 20 * 100);
@@ -337,52 +490,64 @@ window.SSD = window.SSD || {};
     return Math.round(0.3 * a + 0.3 * b + 0.2 * c + 0.2 * d);
   }
   const label = s => s >= 90 ? 'Extremely Strong' : s >= 80 ? 'Strong' : s >= 70 ? 'Positive' : s >= 50 ? 'Neutral' : 'Weak';
-  const tone = s => s >= 70 ? 'up' : s >= 50 ? 'mid' : 'down';   // green / yellow / red
+  const tone = s => s >= 70 ? 'up' : s >= 50 ? 'mid' : 'down';
 
   /* Rotation: level = 3M strength vs Nifty; momentum = 1M strength vs Nifty, nudged by RSI and trend */
   function quadrant(m) {
     const level = m.rel3m ?? 0;
-    const mom = (m.rel1m ?? 0) + ((m.rsi ?? 50) - 50) * 0.1 + (m.trend === 'Uptrend' ? 1 : m.trend === 'Downtrend' ? -1 : 0);
-    m.mom = mom;
-    return level > 0 ? (mom > 0 ? 'Leading' : 'Weakening') : (mom > 0 ? 'Improving' : 'Lagging');
+    m.mom = (m.rel1m ?? 0) + ((m.rsi ?? 50) - 50) * 0.1 + (m.trend === 'Uptrend' ? 1 : m.trend === 'Downtrend' ? -1 : 0);
+    m.lvl = level;
+    return level > 0 ? (m.mom > 0 ? 'Leading' : 'Weakening') : (m.mom > 0 ? 'Improving' : 'Lagging');
   }
 
-  /* Equal-weighted composite of several stock series (used when no index ticker is available) */
-  function basket(list) {
+  const isPull = m => m.trend === 'Uptrend' && m.sma20 && m.last >= m.sma20 && m.last / m.sma20 - 1 < 0.03 && (m.rsi ?? 50) < 62;
+  function setups(m) {
+    const t = [], vr = m.volRatio;
+    if (m.newHigh && vr >= 1.5) t.push(['Breakout', 'up']);
+    else if (m.distHi >= -5) t.push(['Near 52W high', 'up']);
+    if (vr >= 1.5) t.push(['Volume ' + vr.toFixed(1) + '×', 'mid']);
+    if (isPull(m)) t.push(['Pullback to 20DMA', 'mid']);
+    return t;
+  }
+  const FILTERS = {
+    all: () => true,
+    high: m => m.distHi >= -5,
+    vol: m => m.volRatio >= 1.5,
+    brk: m => (m.newHigh && m.volRatio >= 1.3) || (m.distHi >= -2 && m.volRatio >= 1.5),
+    pull: isPull,
+    up: m => m.trend === 'Uptrend'
+  };
+
+  /* Equal-weighted composite of aligned series (each has .o = offset into the shared date list D). */
+  function basket(list, D) {
     list = list.filter(Boolean);
     if (list.length < 2) return null;
-    const start = Math.max(...list.map(s => s.t[0]));
-    const dates = [...new Set(list.flatMap(s => s.t))].filter(d => d >= start).sort((a, b) => a - b);
-    const maps = list.map(s => { const m = new Map(); s.t.forEach((d, i) => m.set(d, s.c[i])); return m; });
-    const last = list.map(() => null);
-    let base = null;
-    const out = { t: [], c: [] };
-    dates.forEach(d => {
-      maps.forEach((m, i) => { if (m.has(d)) last[i] = m.get(d); });
-      if (last.some(v => v == null)) return;
-      if (!base) base = last.slice();
-      out.t.push(d);
-      out.c.push(last.reduce((a, x, i) => a + x / base[i], 0) / last.length * 1000);
-    });
-    return out.c.length > 30 ? out : null;
+    const N = D.length, c = [];
+    let idx = null, start = -1;
+    for (let i = 1; i < N; i++) {
+      let sum = 0, k = 0;
+      for (const s of list) {
+        const j = i - s.o;
+        if (j >= 1 && s.c[j - 1] > 0) { sum += Math.max(-0.2, Math.min(0.2, s.c[j] / s.c[j - 1] - 1)); k++; }
+      }
+      if (idx == null) { if (k >= Math.min(3, list.length)) { idx = 1000; start = i; c.push(idx); } continue; }
+      idx *= 1 + (k ? sum / k : 0); c.push(Math.round(idx * 100) / 100);
+    }
+    return c.length > 60 ? { t: D.slice(start), c, v: null, o: start } : null;
   }
 
-  S.calc = { rsi, sma, ret, metrics, score, label, tone, quadrant, basket };
+  S.calc = { rsi, rsiArr, smaArr, sma, ret, cut, metrics, score, label, tone, quadrant, setups, FILTERS, basket };
 })(window.SSD);
 
 </script>
 <script>
-/* Market data: Yahoo Finance chart API (free, no key) with caching and a demo fallback.
-   Browsers block direct calls to Yahoo (CORS), so requests go through, in order:
-     1. /yf/...   -> your own proxy (Netlify redirect or server.py)  [most reliable]
-     2. corsproxy.io, 3. allorigins.win  -> free public CORS proxies
-     4. direct call (works only in some environments)
-*/
+/* Market data.
+   1) data.json  - written daily by the GitHub Action (Nifty 500 + sector indices + ETFs). Same origin, always works.
+   2) Fallback   - Yahoo Finance through a proxy for the built-in stock lists only.
+   3) Demo data  - clearly labelled, only if nothing else works. */
 window.SSD = window.SSD || {};
 (function (S) {
   const YF = 'https://query1.finance.yahoo.com/';
-  const TTL = 30 * 60 * 1000;              // swing trading = end-of-day data, 30 min cache is plenty
-  const CK = 'ssd.cache.v1';
   const TR = [
     { id: 'local', url: p => 'yf/' + p },
     { id: 'corsproxy', url: p => 'https://corsproxy.io/?url=' + encodeURIComponent(YF + p) },
@@ -392,28 +557,24 @@ window.SSD = window.SSD || {};
   let preferred = null;
 
   async function attempt(tr, path) {
-    const ctl = new AbortController();
-    const to = setTimeout(() => ctl.abort(), 10000);
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 10000);
     try {
       const r = await fetch(tr.url(path), { signal: ctl.signal });
       let j; try { j = JSON.parse(await r.text()); } catch (e) { return { s: 'neterr' }; }
       if (!j || !j.chart) return { s: 'neterr' };
       const res = j.chart.result && j.chart.result[0];
-      if (!res || !res.timestamp) return { s: 'nodata' };      // symbol doesn't exist
-      const q = (res.indicators.quote[0] || {}).close || [];
-      const t = [], c = [];
+      if (!res || !res.timestamp) return { s: 'nodata' };
+      const q = res.indicators.quote[0] || {}, cl = q.close || [], vo = q.volume || [];
+      const t = [], c = [], v = [];
       res.timestamp.forEach((ts, i) => {
-        const v = q[i];
-        if (v == null || !isFinite(v)) return;
-        const d = Math.floor(ts / 86400);
-        if (t.length && t[t.length - 1] === d) c[c.length - 1] = Math.round(v * 100) / 100;
-        else { t.push(d); c.push(Math.round(v * 100) / 100); }
+        if (cl[i] == null || !isFinite(cl[i])) return;
+        const d = Math.floor(ts / 86400), px = Math.round(cl[i] * 100) / 100;
+        if (t.length && t[t.length - 1] === d) { c[c.length - 1] = px; v[v.length - 1] = vo[i] || 0; }
+        else { t.push(d); c.push(px); v.push(vo[i] || 0); }
       });
-      return t.length > 1 ? { s: 'ok', data: { t, c } } : { s: 'nodata' };
-    } catch (e) { return { s: 'neterr' }; }
-    finally { clearTimeout(to); }
+      return t.length > 1 ? { s: 'ok', data: { t, c, v } } : { s: 'nodata' };
+    } catch (e) { return { s: 'neterr' }; } finally { clearTimeout(to); }
   }
-
   async function fetchSeries(sym) {
     const path = 'v8/finance/chart/' + encodeURIComponent(sym) + '?range=1y&interval=1d';
     const order = preferred ? [preferred, ...TR.filter(x => x !== preferred)] : TR;
@@ -424,105 +585,98 @@ window.SSD = window.SSD || {};
     }
     return null;
   }
-
   async function pool(items, limit, fn) {
     let i = 0;
-    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
-      while (i < items.length) { const k = i++; await fn(items[k]); }
-    }));
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
   }
 
-  function requiredSymbols(extra) {
-    const s = new Set([S.BENCH, ...S.INDICES.map(i => i.sym), ...(extra || [])]);
-    S.SECTORS.forEach(d => { d.idx.forEach(x => s.add(x)); d.stocks.forEach(([sym]) => s.add(sym + '.NS')); });
-    return [...s];
+  /* put a {t,c,v} series on the shared date list D (forward-filling gaps) */
+  function alignTo(ser, D) {
+    const m = new Map(); ser.t.forEach((d, i) => m.set(d, i));
+    let last = null; const c = [], v = []; let o = -1;
+    D.forEach((d, k) => {
+      if (m.has(d)) { last = ser.c[m.get(d)]; v.push(ser.v ? ser.v[m.get(d)] : 0); } else v.push(0);
+      if (last != null) { if (o < 0) o = k; c.push(last); }
+      else v.pop();
+    });
+    if (o < 0 || c.length < 2) return null;
+    return { t: D.slice(o), c, v: ser.v ? v.slice(0, c.length) : null, o };
   }
 
-  /* ---------- cache ---------- */
-  const readCache = () => { try { return JSON.parse(localStorage.getItem(CK)); } catch (e) { return null; } };
-  function writeCache(series, ts) {
-    try {
-      const o = {}; series.forEach((v, k) => o[k] = v);
-      localStorage.setItem(CK, JSON.stringify({ ts, series: o }));
-    } catch (e) { /* storage full or blocked: ignore */ }
+  function decode(j) {
+    const D = j.dates, series = new Map();
+    for (const k in j.s) {
+      const a = j.s[k], c = a[0];
+      let o = 0; while (o < c.length && c[o] == null) o++;
+      if (o >= c.length - 1) continue;
+      const cc = c.slice(o);
+      for (let i = 1; i < cc.length; i++) if (cc[i] == null) cc[i] = cc[i - 1];
+      series.set(k, { t: D.slice(o), c: cc, v: a[1] ? a[1].slice(o) : null, o });
+    }
+    return { series, D, meta: { sectors: j.sectors, stocks: j.stocks, etfs: j.etfs || [] }, demo: false, updated: j.ts, source: 'snapshot' };
   }
-  function cachePut(sym, ser) {
-    const c = readCache(); if (!c) return;
-    c.series[sym] = ser;
-    try { localStorage.setItem(CK, JSON.stringify(c)); } catch (e) {}
-  }
-
-  /* ---------- demo data (only used when live data cannot be reached) ---------- */
-  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function demoSeries(sym) {
-    let h = 7; for (const ch of sym) h = (h * 31 + ch.charCodeAt(0)) | 0;
-    const r = rng(h), n = 250;
-    const drift = (r() - 0.42) * 0.0016, vol = 0.007 + r() * 0.01;
-    const days = []; let d = Math.floor(Date.now() / 86400000);
-    while (days.length < n) { const dow = (d + 4) % 7; if (dow !== 0 && dow !== 6) days.unshift(d); d--; }
-    let p = 100 + r() * 900; const c = [];
-    for (let i = 0; i < n; i++) { p *= 1 + drift + (r() - 0.5) * 2 * vol; c.push(Math.round(p * 100) / 100); }
-    return { t: days, c };
-  }
-
-  /* data.json is refreshed daily by the GitHub Action (same origin, so no CORS problems) */
   async function fetchSnapshot() {
     try {
       const r = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return null;
       const j = await r.json();
-      return j && j.series && j.series[S.BENCH] ? j : null;
+      return j && j.v === 2 && j.s && j.s[S.BENCH] ? decode(j) : null;
     } catch (e) { return null; }
   }
 
-  async function loadAll(force, onProgress, extra) {
-    const syms = requiredSymbols(extra);
-    const cache = readCache();
-    const series = new Map(Object.entries((cache && cache.series) || {}));
-    const fresh = cache && Date.now() - cache.ts < TTL;
-    let updated = cache ? cache.ts : null, demo = false;
-    const todo = (force || !fresh) ? syms : syms.filter(s => !series.has(s));
-
-    if (todo.length) {
-      const snap = await fetchSnapshot();
-      if (snap) {
-        Object.entries(snap.series).forEach(([k, v]) => series.set(k, v));
-        const extras = (extra || []).filter(s => !series.has(s));
-        await pool(extras, 4, async s => { const r = await fetchSeries(s); if (r) series.set(s, r); });
-        writeCache(series, snap.ts);
-        return { series, demo: false, updated: snap.ts };
-      }
-      const probe = await fetchSeries(S.BENCH);                // fail fast if the network/proxies are blocked
-      if (!probe) {
-        demo = true;
-        syms.forEach(s => { if (!series.has(s) || force) series.set(s, demoSeries(s)); });
-        return { series, demo, updated: Date.now() };
-      }
-      series.set(S.BENCH, probe);
-      let done = 0;
-      const rest = todo.filter(s => s !== S.BENCH);
-      await pool(rest, 6, async s => {
-        const r = await fetchSeries(s);
-        if (r) series.set(s, r);
-        onProgress && onProgress(++done, rest.length);
-      });
-      updated = Date.now();
-      writeCache(series, updated);
+  /* ---------- fallback: built-in lists only ---------- */
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function demoSeries(sym) {
+    let h = 7; for (const ch of sym) h = (h * 31 + ch.charCodeAt(0)) | 0;
+    const r = rng(h), n = 250, drift = (r() - 0.42) * 0.0016, vol = 0.007 + r() * 0.01;
+    const days = []; let d = Math.floor(Date.now() / 86400000);
+    while (days.length < n) { const dow = (d + 4) % 7; if (dow !== 0 && dow !== 6) days.unshift(d); d--; }
+    let p = 100 + r() * 900; const c = [], v = [];
+    for (let i = 0; i < n; i++) { p *= 1 + drift + (r() - 0.5) * 2 * vol; c.push(Math.round(p * 100) / 100); v.push(Math.round(5e5 * (0.5 + r()))); }
+    return { t: days, c, v };
+  }
+  function legacyMeta(have) {
+    const stocks = {};
+    S.SECTORS.forEach(d => d.stocks.forEach(([s, n]) => { stocks[s] = [n, d.short]; }));
+    const sectors = S.SECTORS.map(d => ({ name: d.name, short: d.short, ix: d.idx.find(x => have.has(x)) || null, m: d.stocks.map(x => x[0]) }));
+    return { sectors, stocks, etfs: [] };
+  }
+  async function fallback(onProgress) {
+    const syms = new Set([S.BENCH, ...S.INDICES.map(i => i.sym)]);
+    S.SECTORS.forEach(d => { d.idx.forEach(x => syms.add(x)); d.stocks.forEach(([s]) => syms.add(s + '.NS')); });
+    const raw = new Map(); let demo = false;
+    const probe = await fetchSeries(S.BENCH);
+    if (!probe) { demo = true; syms.forEach(s => raw.set(s, demoSeries(s))); }
+    else {
+      raw.set(S.BENCH, probe);
+      const rest = [...syms].filter(s => s !== S.BENCH); let done = 0;
+      await pool(rest, 6, async s => { const r = await fetchSeries(s); if (r) raw.set(s, r); onProgress && onProgress(++done, rest.length); });
     }
-    return { series, demo, updated };
+    const D = raw.get(S.BENCH).t.slice(-255), series = new Map();
+    raw.forEach((v, k) => { const a = alignTo(v, D); if (a) series.set(k, a); });
+    return { series, D, meta: legacyMeta(new Set(series.keys())), demo, updated: Date.now(), source: 'fallback' };
   }
 
-  S.data = { loadAll, fetchSeries, demoSeries, cachePut };
+  async function loadAll(onProgress) {
+    const snap = await fetchSnapshot();
+    return snap || fallback(onProgress);
+  }
+  async function loadExtra(key) {           // one extra symbol (watchlist), aligned to D
+    return fetchSeries(key);
+  }
+
+  S.data = { loadAll, loadExtra, alignTo, demoSeries };
 })(window.SSD);
 
 </script>
 <script>
-/* UI: routing, rendering, drag-and-drop rotation cards, watchlist. */
+/* UI: routing, pages, charts, alerts, watchlist. */
 (function () {
   'use strict';
   const S = window.SSD, C = S.calc;
   const $ = (s, r = document) => r.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const n2 = v => v == null ? '–' : v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -530,74 +684,173 @@ window.SSD = window.SSD || {};
   const pp = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(1) + ' pp';
   const f1 = v => v == null ? '–' : v.toFixed(1);
   const cls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+  const DAY = 86400000;
+  const fdate = (d, o) => new Date(d * DAY).toLocaleDateString('en-IN', o || { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const trendBadge = t => `<span class="tr ${t === 'Uptrend' ? 'up' : t === 'Downtrend' ? 'down' : 'mid'}">${t === 'Uptrend' ? '▲' : t === 'Downtrend' ? '▼' : '◆'} ${t}</span>`;
+  const tagHTML = m => C.setups(m).map(([t, k]) => `<span class="tag ${k}">${t}</span>`).join('');
 
-  const QUADS = [
-    ['Leading', 'Strong and still gaining'],
-    ['Improving', 'Behind the market but turning up'],
-    ['Weakening', 'Strong but losing momentum'],
-    ['Lagging', 'Behind the market and falling']
-  ];
+  const QUADS = [['Leading', 'Strong and still gaining'], ['Improving', 'Behind the market but turning up'], ['Weakening', 'Strong but losing momentum'], ['Lagging', 'Behind the market and falling']];
+  const QCOL = { Leading: 'var(--up)', Improving: 'var(--accent)', Weakening: 'var(--mid)', Lagging: 'var(--down)' };
   const TFS = [['r1d', '1 Day'], ['r1w', '1 Week'], ['r1m', '1 Month'], ['r1y', '1 Year']];
-  const OVR = 'ssd.rotation.v1', WL = 'ssd.watchlist.v1';
+  const IDEA_F = [['all', 'All'], ['brk', 'Breakouts'], ['high', 'Near 52W high'], ['vol', 'Volume surge'], ['pull', 'Pullbacks'], ['up', 'Uptrend']];
+  const OVR = 'ssd.rotation.v1', WLK = 'ssd.watchlist.v2', ALK = 'ssd.alerts.v1';
+  const RULES = [['secLead', 'Sector moves into Leading'], ['secDrop', 'Sector drops out of Leading'], ['secScore', 'Sector strength crosses 80 or falls below 50'],
+    ['brk', 'Breakouts: new 52-week high on high volume in strong sectors'], ['wRsi', 'Watchlist: RSI crosses 70 or 30'], ['wLvl', 'Watchlist: target or stop hit'],
+    ['wHigh', 'Watchlist: new 52-week high'], ['wTrend', 'Watchlist: trend changes']];
 
+  function loadWatch() {
+    let w = jget(WLK, null);
+    if (!w) w = jget('ssd.watchlist.v1', []).map(k => ({ k, note: '', target: null, stop: null, t: Date.now() }));
+    return w;
+  }
+  const al0 = jget(ALK, {});
   const st = {
-    route: 'dashboard', tf: 'r1d', q: '', sort: 'score',
-    series: new Map(), demo: false, updated: null, loading: false, loaded: false,
-    sectors: [], stocks: new Map(), bm: null,
-    override: jget(OVR, {}), watch: jget(WL, []), adding: false
+    route: 'dashboard', tf: 'r1d', q: '', sort: 'score', sq: '', ssort: 'score', sind: '', spage: 1, ecat: 'All', esort: 'score', ideaF: 'all',
+    rotView: 'chart', rotSel: null, wsort: 'added',
+    series: new Map(), D: [], meta: null, demo: false, updated: null, source: '', loading: false, loaded: false,
+    sectors: [], stocks: new Map(), etfs: [], bm: null, br: null, secOf: new Map(), trailC: null,
+    override: jget(OVR, {}), watch: loadWatch(), adding: false, cd: null, seen: new Set(),
+    al: { items: al0.items || [], prev: al0.prev || null, rules: Object.assign(Object.fromEntries(RULES.map(r => [r[0], true])), al0.rules || {}) }
   };
+  const saveAl = () => jset(ALK, st.al);
+  const saveW = () => jset(WLK, st.watch);
 
   /* ---------------- data → models ---------------- */
   function compute() {
     const bs = st.series.get(S.BENCH);
     st.bm = bs ? C.metrics(bs) : null;
+    st.trailC = null;
+    const meta = st.meta, D = st.D;
 
     st.stocks = new Map();
-    S.SECTORS.forEach(def => def.stocks.forEach(([sym, label]) => {
-      const key = sym + '.NS';
-      if (st.stocks.has(key)) return;
-      const ser = st.series.get(key);
-      if (!ser || ser.c.length < 30) return;
+    Object.entries(meta.stocks).forEach(([sym, [name, ind]]) => {
+      const key = sym + '.NS', ser = st.series.get(key);
+      if (!ser || ser.c.length < 60) return;
       const m = C.metrics(ser, st.bm);
-      st.stocks.set(key, { key, sym, label, sector: def.short, m, score: C.score(m) });
-    }));
+      st.stocks.set(key, { key, sym, name, ind, m, score: C.score(m), ser });
+    });
+
+    st.etfs = (meta.etfs || []).map(e => {
+      const key = e.s + '.NS', ser = st.series.get(key);
+      if (!ser || ser.c.length < 60) return null;
+      const m = C.metrics(ser, st.bm);
+      return { key, sym: e.s, name: e.n, cat: e.c, m, score: C.score(m), ser };
+    }).filter(Boolean);
 
     const out = [];
-    S.SECTORS.forEach(def => {
-      let ser = null, source = 'Index';
-      for (const k of def.idx) { const s = st.series.get(k); if (s && s.c.length >= 60) { ser = s; break; } }
-      if (!ser) {
-        ser = C.basket(def.stocks.map(([sym]) => st.series.get(sym + '.NS')));
-        source = 'Basket';
-      }
-      if (!ser || ser.c.length < 30) return;
-      const m = C.metrics(ser, st.bm);
-      const score = C.score(m);
+    meta.sectors.forEach(def => {
+      let ser = def.ix ? st.series.get(def.ix) : null, source = 'Index';
+      if (!ser || ser.c.length < 60) { ser = C.basket(def.m.map(b => st.series.get(b + '.NS')).filter(s => s && s.c.length >= 120), D); source = 'Basket'; }
+      if (!ser || ser.c.length < 60) return;
+      const m = C.metrics(ser, st.bm), score = C.score(m);
       out.push({ def, name: def.name, short: def.short, source, m, score, label: C.label(score), tone: C.tone(score), auto: C.quadrant(m), ser });
     });
     out.sort((a, b) => b.score - a.score);
     out.forEach((s, i) => s.rank = i + 1);
     st.sectors = out;
+    if (!st.rotSel || !out.some(s => s.name === st.rotSel)) st.rotSel = out[0] && out[0].name;
+
+    st.secOf = new Map();
+    out.forEach(s => s.def.m.forEach(b => { if (!st.secOf.has(b)) st.secOf.set(b, []); st.secOf.get(b).push(s); }));
+
+    const arr = [...st.stocks.values()], N = arr.length || 1;
+    const cnt = f => arr.filter(f).length;
+    st.br = {
+      N: arr.length, adv: cnt(s => s.m.r1d > 0), dec: cnt(s => s.m.r1d < 0),
+      a20: cnt(s => s.m.sma20 && s.m.last > s.m.sma20) / N * 100, a50: cnt(s => s.m.sma50 && s.m.last > s.m.sma50) / N * 100,
+      a200: cnt(s => s.m.sma200 && s.m.last > s.m.sma200) / N * 100, nh: cnt(s => s.m.newHigh), nl: cnt(s => s.m.newLow)
+    };
   }
   const quadOf = s => st.override[s.name] || s.auto;
+  const primary = sym => { const l = st.secOf.get(sym); return l && l.slice().sort((a, b) => a.def.m.length - b.def.m.length)[0]; };
+  const dataDate = () => { const bs = st.series.get(S.BENCH); return bs ? bs.t[bs.t.length - 1] : null; };
 
-  /* ---------------- shared bits ---------------- */
+  function info(key) {                      // anything we hold a price series for
+    const s = st.stocks.get(key); if (s) return { kind: 'stock', key, title: s.name, sub: s.sym + (s.ind ? ' · ' + s.ind : ''), ser: s.ser, m: s.m, score: s.score };
+    const e = st.etfs.find(x => x.key === key); if (e) return { kind: 'etf', key, title: e.name, sub: e.sym + ' · ' + e.cat + ' ETF', ser: e.ser, m: e.m, score: e.score };
+    const ser = st.series.get(key); if (!ser || ser.c.length < 20) return null;
+    const m = C.metrics(ser, st.bm);
+    return { kind: 'stock', key, title: key.replace(/\.NS$/, ''), sub: 'Added by you', ser, m, score: C.score(m) };
+  }
+  const inW = key => st.watch.some(w => w.k === key);
+  const star = key => `<button class="star ${inW(key) ? 'on' : ''}" data-star="${esc(key)}" aria-label="${inW(key) ? 'Remove from' : 'Add to'} watchlist" aria-pressed="${inW(key)}">${inW(key) ? '★' : '☆'}</button>`;
+
+  /* ---------------- alerts (in-app) ---------------- */
+  function genAlerts() {
+    if (st.demo || !st.updated || !st.sectors.length) return;
+    const A = st.al, R = A.rules, ts = st.updated, dd = dataDate();
+    const cur = { ts, sec: {}, w: {}, brk: {} };
+    st.sectors.forEach(s => { cur.sec[s.name] = { q: s.auto, sc: s.score }; });
+    st.watch.forEach(w => {
+      const x = info(w.k); if (!x) return;
+      cur.w[w.k] = { rsi: x.m.rsi, tr: x.m.trend, hi: !!x.m.newHigh, tg: w.target != null && x.m.last >= w.target, sp: w.stop != null && x.m.last <= w.stop };
+    });
+    const strong = new Set(st.sectors.slice(0, 8).flatMap(s => s.def.m));
+    st.stocks.forEach(s => { if (strong.has(s.sym) && s.m.newHigh && s.m.volRatio >= 1.5 && s.m.trend === 'Uptrend') cur.brk[s.key] = 1; });
+    const prev = A.prev; A.prev = cur;
+    if (!prev || prev.ts === ts) { saveAl(); return; }
+    const add = (type, text, ref) => {
+      const id = type + '|' + ref + '|' + ts;
+      if (!A.items.some(i => i.id === id)) A.items.unshift({ id, t: Date.now(), d: dd, type, text, ref, read: false });
+    };
+    st.sectors.forEach(s => {
+      const p = prev.sec && prev.sec[s.name], c = cur.sec[s.name]; if (!p) return;
+      if (R.secLead && c.q === 'Leading' && p.q !== 'Leading') add('sector', `${s.short} moved into Leading (score ${c.sc}).`, 'sector|' + s.name);
+      if (R.secDrop && p.q === 'Leading' && c.q !== 'Leading') add('sector', `${s.short} dropped out of Leading to ${c.q}.`, 'sector|' + s.name);
+      if (R.secScore && p.sc < 80 && c.sc >= 80) add('sector', `${s.short} strength rose to ${c.sc} (Strong).`, 'sector|' + s.name);
+      if (R.secScore && p.sc >= 50 && c.sc < 50) add('sector', `${s.short} strength fell to ${c.sc} (Weak).`, 'sector|' + s.name);
+    });
+    Object.keys(cur.w).forEach(k => {
+      const p = prev.w && prev.w[k], c = cur.w[k]; if (!p) return;
+      const nm = k.replace(/\.NS$/, '');
+      if (R.wRsi && p.rsi != null && c.rsi != null) {
+        if (p.rsi < 70 && c.rsi >= 70) add('watch', `${nm}: RSI crossed above 70 (${c.rsi.toFixed(0)}).`, 'stock|' + k);
+        if (p.rsi > 30 && c.rsi <= 30) add('watch', `${nm}: RSI fell below 30 (${c.rsi.toFixed(0)}).`, 'stock|' + k);
+      }
+      if (R.wLvl && !p.tg && c.tg) add('watch', `${nm} reached your target.`, 'stock|' + k);
+      if (R.wLvl && !p.sp && c.sp) add('watch', `${nm} hit your stop level.`, 'stock|' + k);
+      if (R.wHigh && !p.hi && c.hi) add('watch', `${nm} made a new 52-week high.`, 'stock|' + k);
+      if (R.wTrend && p.tr !== c.tr) add('watch', `${nm} trend changed from ${p.tr} to ${c.tr}.`, 'stock|' + k);
+    });
+    if (R.brk) Object.keys(cur.brk).filter(k => !(prev.brk && prev.brk[k])).slice(0, 8).forEach(k => {
+      const s = st.stocks.get(k), sec = primary(s.sym);
+      add('breakout', `${s.name} hit a 52-week high on ${s.m.volRatio.toFixed(1)}× volume${sec ? ' (' + sec.short + ')' : ''}.`, 'stock|' + k);
+    });
+    A.items = A.items.slice(0, 150);
+    saveAl();
+  }
+  const unread = () => st.al.items.filter(i => !i.read).length;
+
+  /* ---------------- table helpers ---------------- */
+  const cell = (l, h, c = '') => `<div class="c ${c}" data-l="${l}">${h}</div>`;
+  const trow = (cols, inner) => `<div class="trow" style="--cols:${cols}">${inner}</div>`;
+  const thead = (cols, labels) => `<div class="thead" style="--cols:${cols}">${labels.map(l => `<div>${l}</div>`).join('')}</div>`;
+  const nameCell = (kind, key, title, sub, extra = '') => `<div class="c first"><button class="nm" data-open="${kind}|${esc(key)}"><b>${esc(title)}</b><small>${esc(sub)}</small></button>${extra}</div>`;
+  const scoreCell = (score, label, tone, l = 'Score') => `<div class="c score ${tone}" data-l="${l}"><b>${score}</b><i style="--w:${score}%"></i><small>${label}</small></div>`;
+  const legend = `<div class="legend"><span><i style="background:var(--up)"></i>Strong (70+)</span><span><i style="background:var(--mid)"></i>Neutral (50–69)</span><span><i style="background:var(--down)"></i>Weak (below 50)</span></div>`;
+  const chips = (group, opts, cur) => `<div class="chips" role="group">${opts.map(([v, n]) => `<button class="chip2 ${v === cur ? 'on' : ''}" data-chip="${group}|${esc(v)}">${esc(n)}</button>`).join('')}</div>`;
+  const loadingView = () => `<div class="empty">${st.loading ? 'Loading market data…' : 'No data yet. Tap refresh to load market data.'}</div>`;
+  const dlBtn = which => `<button class="btn" data-csv="${which}">Download CSV</button>`;
+
+  function csvOut(name, rows) {
+    const body = rows.map(r => r.map(v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + body], { type: 'text/csv' }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  const r1 = v => v == null ? '' : +v.toFixed(2);
+
+  /* ---------------- views ---------------- */
   function spark(c) {
     const a = c.slice(-60), mn = Math.min(...a), mx = Math.max(...a), w = 120, h = 36;
     const pts = a.map((v, i) => `${(i / (a.length - 1) * w).toFixed(1)},${(h - 2 - (v - mn) / (mx - mn || 1) * (h - 4)).toFixed(1)}`).join(' ');
     return `<svg class="spark ${a[a.length - 1] >= a[0] ? 'up' : 'down'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   }
-  const scoreCell = (score, label, tone, l = 'Score') =>
-    `<div class="c score ${tone}" data-l="${l}"><b>${score}</b><i style="--w:${score}%"></i><small>${label}</small></div>`;
-  const legend = `<div class="legend"><span><i style="background:var(--up)"></i>Strong (70+)</span><span><i style="background:var(--mid)"></i>Neutral (50–69)</span><span><i style="background:var(--down)"></i>Weak (below 50)</span></div>`;
-  const loadingView = () => `<div class="empty">${st.loading ? 'Loading market data…' : 'No data yet. Tap refresh to load market data.'}</div>`;
 
-  /* ---------------- views ---------------- */
   function viewDashboard() {
     if (!st.sectors.length) return loadingView();
     const tf = st.tf, tfName = TFS.find(t => t[0] === tf)[1];
-
     const idx = S.INDICES.map(ix => {
       const ser = st.series.get(ix.sym);
       if (!ser || ser.c.length < 30) return `<div class="card idx"><h3>${ix.name}</h3><p class="mut">Data unavailable</p></div>`;
@@ -606,48 +859,39 @@ window.SSD = window.SSD || {};
         <div class="idx-p">${n2(m.last)}</div><div class="idx-c ${cls(m[tf])}">${pct(m[tf])}</div>${spark(ser.c)}
         <div class="idx-f">RSI <b>${f1(m.rsi)}</b></div></div>`;
     }).join('');
-
-    const stocks = [...st.stocks.values()];
-    const adv = stocks.filter(s => s.m.r1d > 0).length, dec = stocks.filter(s => s.m.r1d < 0).length;
-    const a50 = stocks.filter(s => s.m.sma50 && s.m.last > s.m.sma50).length;
-    const secUp = st.sectors.filter(s => s.m.r1d > 0).length;
-    const tot = Math.max(adv + dec, 1);
-
-    const byTf = [...st.sectors].sort((a, b) => (b.m[tf] ?? -1e9) - (a.m[tf] ?? -1e9));
-    const top = byTf[0], worst = byTf[byTf.length - 1];
-    const sectorCard = (title, s) => `<div class="card"><h3>${title}</h3><div class="big">${esc(s.short)}</div>
+    const b = st.br, tot = Math.max(b.adv + b.dec, 1);
+    const mb = (l, v) => `<div class="mb"><span>${l}</span><i><u style="width:${v}%"></u></i><b>${Math.round(v)}%</b></div>`;
+    const byTf = [...st.sectors].sort((a, c) => (c.m[tf] ?? -1e9) - (a.m[tf] ?? -1e9));
+    const sectorCard = (title, s) => `<div class="card"><h3>${title}</h3><button class="nm big" data-open="sector|${esc(s.name)}"><b>${esc(s.short)}</b></button>
       <div class="${cls(s.m[tf])}" style="font-weight:600">${pct(s.m[tf])} <span class="mut" style="font-weight:400">· ${tfName}</span></div>
       <div class="kv" style="margin-top:8px"><span>Strength score</span><b class="${s.tone}">${s.score} · ${s.label}</b></div></div>`;
-
-    const tiles = st.sectors.map(s => `<button class="tile ${s.tone}" style="--k:${(12 + Math.abs(s.score - 50) * 0.55).toFixed(0)}" data-tile="${esc(s.short)}" title="${esc(s.name)}: ${s.label}">
+    const tiles = st.sectors.map(s => `<button class="tile ${s.tone}" style="--k:${(12 + Math.abs(s.score - 50) * 0.55).toFixed(0)}" data-open="sector|${esc(s.name)}" title="${esc(s.name)}: ${s.label}">
       <span>${esc(s.short)}</span><b>${s.score}</b><small class="${cls(s.m[tf])}">${pct(s.m[tf])}</small></button>`).join('');
-
     return `<div class="row"><div><h1>Dashboard</h1><p class="sub" style="margin:0">End-of-day view of the market and sector leadership.</p></div>
       <div class="seg" role="group" aria-label="Timeframe">${TFS.map(([k, n]) => `<button data-tf="${k}" class="${k === tf ? 'on' : ''}">${n}</button>`).join('')}</div></div>
       <div class="grid g3">${idx}</div>
       <div class="grid g3 section" style="margin-top:12px">
-        <div class="card"><h3>Market breadth (tracked stocks)</h3>
-          <div class="bar" role="img" aria-label="${adv} advancing, ${dec} declining"><i style="width:${adv / tot * 100}%;background:var(--up)"></i><i style="width:${dec / tot * 100}%;background:var(--down)"></i></div>
-          <div class="kv"><span>Advancing / declining today</span><b><span class="up">${adv}</span> / <span class="down">${dec}</span></b></div>
-          <div class="kv"><span>Above 50-day average</span><b>${stocks.length ? Math.round(a50 / stocks.length * 100) : 0}%</b></div>
-          <div class="kv"><span>Sectors up today</span><b>${secUp} of ${st.sectors.length}</b></div></div>
-        ${sectorCard('Top performing sector', top)}${sectorCard('Worst performing sector', worst)}
+        <div class="card"><h3>Market breadth · ${b.N} stocks${b.N > 400 ? ' (Nifty 500)' : ''}</h3>
+          <div class="bar" role="img" aria-label="${b.adv} advancing, ${b.dec} declining"><i style="width:${b.adv / tot * 100}%;background:var(--up)"></i><i style="width:${b.dec / tot * 100}%;background:var(--down)"></i></div>
+          <div class="kv"><span>Advancing / declining today</span><b><span class="up">${b.adv}</span> / <span class="down">${b.dec}</span></b></div>
+          ${mb('Above 20-day average', b.a20)}${mb('Above 50-day average', b.a50)}${mb('Above 200-day average', b.a200)}
+          <div class="kv"><span>New 52-week highs / lows</span><b><span class="up">${b.nh}</span> / <span class="down">${b.nl}</span></b></div></div>
+        ${sectorCard('Top performing sector', byTf[0])}${sectorCard('Worst performing sector', byTf[byTf.length - 1])}
       </div>
       <section class="section"><div class="row"><h2>Sector heatmap</h2>${legend}</div>
         <div class="heat">${tiles}</div>
-        <p class="mut" style="font-size:12.5px;margin-top:8px">Score out of 100, ranked strongest first. Small figure is the ${tfName.toLowerCase()} change. Tap a tile for details.</p></section>`;
+        <p class="mut" style="font-size:12.5px;margin-top:8px">Score out of 100, strongest first. Small figure is the ${tfName.toLowerCase()} change. Tap a tile for its chart.</p></section>`;
   }
 
   function sectorRows() {
-    const q = st.q.trim().toLowerCase();
+    const q = st.q.trim().toLowerCase(), k = st.sort;
     let list = st.sectors.filter(s => !q || s.name.toLowerCase().includes(q));
-    const k = st.sort;
     list = [...list].sort((a, b) => k === 'name' ? a.short.localeCompare(b.short) : k === 'rsi' ? (b.m.rsi ?? 0) - (a.m.rsi ?? 0)
       : k === 'r1m' ? (b.m.r1m ?? -1e9) - (a.m.r1m ?? -1e9) : k === 'r3m' ? (b.m.r3m ?? -1e9) - (a.m.r3m ?? -1e9) : b.score - a.score);
     if (!list.length) return `<div class="empty">No sector matches “${esc(st.q)}”.</div>`;
-    return list.map(s => `<article class="srow">
+    return list.map(s => `<article class="srow" data-open="sector|${esc(s.name)}" tabindex="0">
       <div class="c rank">${s.rank}</div>
-      <div class="c name"><b>${esc(s.short)}</b><small>${s.source === 'Index' ? 'Index data' : 'Basket of ' + s.def.stocks.length + ' stocks'}</small></div>
+      <div class="c name"><b>${esc(s.short)}</b><small>${s.source === 'Index' ? 'Index data' : 'Basket of ' + s.def.m.length + ' stocks'}</small></div>
       <div class="c rsi" data-l="RSI">${f1(s.m.rsi)}</div>
       <div class="c m1 ${cls(s.m.r1m)}" data-l="1M">${pct(s.m.r1m)}</div>
       <div class="c m3 ${cls(s.m.r3m)}" data-l="3M">${pct(s.m.r3m)}</div>
@@ -658,208 +902,456 @@ window.SSD = window.SSD || {};
   }
   function viewSectors() {
     if (!st.sectors.length) return loadingView();
-    return `<h1>Sector Strength</h1><p class="sub">Ranked by Strength Score: RSI 30%, 1-month return 30%, 3-month return 20%, relative strength vs Nifty 20%.</p>
+    return `<div class="row"><div><h1>Sector Strength</h1><p class="sub" style="margin:0">Ranked by Strength Score: RSI 30%, 1-month return 30%, 3-month return 20%, relative strength vs Nifty 20%. Tap a sector for its chart.</p></div>${dlBtn('sectors')}</div>
       <div class="row"><div class="ctrl"><input id="q" type="search" placeholder="Search sector name" value="${esc(st.q)}" aria-label="Search sector name">
         <select id="sort" aria-label="Sort by">${[['score', 'Sort: Strength'], ['rsi', 'Sort: RSI'], ['r1m', 'Sort: 1M return'], ['r3m', 'Sort: 3M return'], ['name', 'Sort: Name']].map(([v, n]) => `<option value="${v}" ${st.sort === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>${legend}</div>
       <div class="shead"><div>Rank</div><div>Sector</div><div>RSI</div><div>1M</div><div>3M</div><div>Strength score</div><div>Trend</div><div>Rotation</div></div>
       <div class="list" id="sectorList">${sectorRows()}</div>`;
   }
 
-  const grip = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.4"/><circle cx="11" cy="3" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/><circle cx="5" cy="13" r="1.4"/><circle cx="11" cy="13" r="1.4"/></svg>';
+  /* ----- rotation ----- */
+  function trails() {
+    if (st.trailC) return st.trailC;
+    const bs = st.series.get(S.BENCH), out = new Map();
+    st.sectors.forEach(s => {
+      const pts = [];
+      for (const w of [4, 3, 2, 1, 0]) {
+        const sc = C.cut(s.ser, w * 5), bc = C.cut(bs, w * 5);
+        if (sc.c.length < 70) continue;
+        const m = C.metrics(sc, C.metrics(bc)), q = C.quadrant(m);
+        pts.push({ x: m.lvl, y: m.mom, q, w });
+      }
+      out.set(s.name, pts);
+    });
+    return (st.trailC = out);
+  }
+  function rotSVG() {
+    const T = trails(), W = 360, H = 340, P = 26;
+    const all = st.sectors.map(s => T.get(s.name)).filter(p => p && p.length);
+    const sel = T.get(st.rotSel) || [];
+    const ex = Math.max(4, ...all.map(p => Math.abs(p[p.length - 1].x)), ...sel.map(p => Math.abs(p.x))) * 1.12;
+    const ey = Math.max(3, ...all.map(p => Math.abs(p[p.length - 1].y)), ...sel.map(p => Math.abs(p.y))) * 1.12;
+    const X = x => W / 2 + x / ex * (W / 2 - P), Y = y => H / 2 - y / ey * (H / 2 - P);
+    const dist = s => { const p = T.get(s.name); const l = p && p[p.length - 1]; return l ? Math.hypot(l.x / ex, l.y / ey) : 0; };
+    const labeled = new Set([...st.sectors].sort((a, b) => dist(b) - dist(a)).slice(0, 7).map(s => s.name)); labeled.add(st.rotSel);
+    let g = `<rect x="${W / 2}" y="0" width="${W / 2}" height="${H / 2}" fill="var(--up)" opacity=".08"/><rect x="0" y="0" width="${W / 2}" height="${H / 2}" fill="var(--accent)" opacity=".08"/>
+      <rect x="${W / 2}" y="${H / 2}" width="${W / 2}" height="${H / 2}" fill="var(--mid)" opacity=".08"/><rect x="0" y="${H / 2}" width="${W / 2}" height="${H / 2}" fill="var(--down)" opacity=".08"/>
+      <line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${H}" class="axis"/><line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}" class="axis"/>
+      <text x="${W - 6}" y="14" text-anchor="end" class="ql" fill="var(--up)">Leading</text><text x="6" y="14" class="ql" fill="var(--accent)">Improving</text>
+      <text x="${W - 6}" y="${H - 6}" text-anchor="end" class="ql" fill="var(--mid)">Weakening</text><text x="6" y="${H - 6}" class="ql" fill="var(--down)">Lagging</text>
+      <text x="${W / 2}" y="${H - 6}" text-anchor="middle" class="al">← weaker · strength vs Nifty (3M) · stronger →</text>`;
+    const dots = [];
+    st.sectors.forEach(s => {
+      const p = T.get(s.name); if (!p || !p.length) return;
+      const l = p[p.length - 1], isSel = s.name === st.rotSel, x = X(l.x), y = Y(l.y);
+      if (isSel && p.length > 1) {
+        g += `<polyline points="${p.map(q => X(q.x).toFixed(1) + ',' + Y(q.y).toFixed(1)).join(' ')}" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>`;
+        p.slice(0, -1).forEach((q, i) => { g += `<circle cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="3" fill="${QCOL[q.q]}" opacity="${0.25 + 0.15 * i}"/>`; });
+      }
+      const lab = labeled.has(s.name) ? `<text x="${(x + 8).toFixed(1)}" y="${(y + 3).toFixed(1)}" class="dl ${isSel ? 'sel' : ''}">${esc(s.short.length > 16 ? s.short.slice(0, 15) + '…' : s.short)}</text>` : '';
+      dots.push(`<g data-sel="${esc(s.name)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 7 : 4.5}" fill="${QCOL[l.q]}" stroke="${isSel ? 'var(--text)' : 'var(--bg)'}" stroke-width="${isSel ? 2 : 1}"/>${lab}</g>`);
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" class="rot" role="img" aria-label="Sector rotation chart">${g}${dots.join('')}</svg>`;
+  }
   function viewRotation() {
     if (!st.sectors.length) return loadingView();
     const moved = Object.keys(st.override).length;
+    const head = `<div class="row"><div><h1>Sector Rotation</h1><p class="sub" style="margin:0">Where each sector sits against Nifty 50: strength (across) and momentum (up). Sectors usually travel Improving → Leading → Weakening → Lagging.</p></div>
+      <div class="seg" role="group" aria-label="View"><button data-rot="chart" class="${st.rotView === 'chart' ? 'on' : ''}">Chart</button><button data-rot="panels" class="${st.rotView === 'panels' ? 'on' : ''}">Panels</button></div></div>`;
+    if (st.rotView === 'chart') {
+      const s = st.sectors.find(x => x.name === st.rotSel) || st.sectors[0], p = trails().get(s.name) || [];
+      const path = p.map(q => `<span class="pill" style="color:${QCOL[q.q]}">${q.q}</span>`).join('<span class="mut"> → </span>');
+      const wk = p.map(q => q.w === 0 ? 'now' : q.w + 'w ago');
+      return head + `<div class="grid g2rot"><div class="card rotbox">${rotSVG()}<p class="mut" style="font-size:12.5px;margin-top:6px">Tap a dot. The dashed line shows the last 4 weeks.</p></div>
+        <div class="card"><h3>Selected sector</h3><button class="nm big" data-open="sector|${esc(s.name)}"><b>${esc(s.short)}</b></button>
+          <div class="kv"><span>Strength score</span><b class="${s.tone}">${s.score} · ${s.label}</b></div>
+          <div class="kv"><span>Strength vs Nifty (3M)</span><b class="${cls(s.m.rel3m)}">${pp(s.m.rel3m)}</b></div><div class="kv"><span>RSI</span><b>${f1(s.m.rsi)}</b></div>
+          <h3 style="margin-top:12px">Last 4 weeks</h3><div class="path">${path || '–'}</div><div class="mut" style="font-size:12px;margin-top:4px">${wk.join(' · ')}</div>
+          <h3 style="margin-top:12px">Jump to sector</h3><select id="rotpick" aria-label="Select sector">${st.sectors.map(x => `<option value="${esc(x.name)}" ${x.name === s.name ? 'selected' : ''}>${esc(x.short)} (${x.score})</option>`).join('')}</select></div></div>`;
+    }
+    const grip = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="3" r="1.4"/><circle cx="11" cy="3" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/><circle cx="5" cy="13" r="1.4"/><circle cx="11" cy="13" r="1.4"/></svg>';
     const panels = QUADS.map(([q, desc]) => {
       const items = st.sectors.filter(s => quadOf(s) === q);
       return `<section class="panel ${q}" data-quad="${q}" aria-label="${q}"><header><h2>${q}</h2><span class="mut">${items.length}</span></header><p>${desc}</p>
         <div class="cards">${items.length ? items.map(s => `<div class="rcard" data-sector="${esc(s.name)}">
           <button class="grip" aria-label="Move ${esc(s.short)} to another panel. Drag, or press Enter to cycle." title="Drag to move">${grip}</button>
-          <div class="nm"><b>${esc(s.short)}${st.override[s.name] ? '<span class="moved">moved</span>' : ''}</b><small>RSI ${f1(s.m.rsi)} · vs Nifty ${pp(s.m.rel3m)}</small></div>
+          <button class="nm rn" data-open="sector|${esc(s.name)}"><b>${esc(s.short)}${st.override[s.name] ? '<span class="moved">moved</span>' : ''}</b><small>RSI ${f1(s.m.rsi)} · vs Nifty ${pp(s.m.rel3m)}</small></button>
           <div class="sc ${s.tone}">${s.score}</div></div>`).join('') : '<div class="none">No sectors here right now.</div>'}</div></section>`;
     }).join('');
-    return `<div class="row"><div><h1>Sector Rotation</h1><p class="sub" style="margin:0">Sectors are placed automatically from relative strength, RSI and trend. Drag a card by its handle to override.</p></div>
-      ${moved ? '<button class="btn" data-reset>Reset to automatic</button>' : ''}</div><div class="quad">${panels}</div>`;
+    return head + (moved ? '<div class="row"><span class="mut">Drag a card by its handle to override its panel.</span><button class="btn" data-reset>Reset to automatic</button></div>' : '<p class="mut" style="margin:-4px 0 12px;font-size:13px">Drag a card by its handle to override its panel.</p>') + `<div class="quad">${panels}</div>`;
   }
 
+  /* ----- ideas ----- */
+  function ideaRow(s, secTag) {
+    const m = s.m;
+    return trow('minmax(150px,1.7fr) 58px 92px 84px 70px 110px 0.9fr',
+      nameCell('stock', s.key, s.name, (secTag ? secTag + ' · ' : '') + '₹' + n2(m.last), star(s.key)) +
+      cell('RSI', f1(m.rsi)) + cell('RS vs Nifty (3M)', `<span class="${cls(m.rel3m)}">${pp(m.rel3m)}</span>`) +
+      cell('From 52W high', `<span class="${m.distHi > -5 ? 'up' : ''}">${pct(m.distHi)}</span>`) + cell('Volume', m.volRatio ? m.volRatio.toFixed(1) + '×' : '–') +
+      cell('Trend', trendBadge(m.trend)) + cell('Setup', tagHTML(m) || '<span class="mut">–</span>', 'tags'));
+  }
+  const IDX_COLS = ['Stock', 'RSI', 'RS vs Nifty 3M', 'From 52W high', 'Volume', 'Trend', 'Setup'];
   function viewIdeas() {
     if (!st.sectors.length) return loadingView();
-    const blocks = st.sectors.slice(0, 6).map(s => {
-      const rows = s.def.stocks.map(([sym]) => st.stocks.get(sym + '.NS')).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 4);
-      return `<article class="card idea"><header><div><h2>${esc(s.short)}</h2><span class="mut" style="font-size:13px">Sector score ${s.score} · ${s.label}</span></div><span class="pill ${s.tone}">${quadOf(s)}</span></header>
-        <div class="ihead"><div>Top stocks</div><div>RSI</div><div>RS vs Nifty (3M)</div><div>Trend</div><div style="text-align:right">Price</div></div>
-        ${rows.length ? rows.map(r => `<div class="irow"><div class="iname"><b>${esc(r.label)}</b><small>Score ${r.score}</small></div>
-          <div data-l="RSI">${f1(r.m.rsi)}</div><div data-l="RS vs Nifty (3M)" class="${cls(r.m.rel3m)}">${pp(r.m.rel3m)}</div><div data-l="Trend">${trendBadge(r.m.trend)}</div><div data-l="Price" style="text-align:right">₹${n2(r.m.last)}</div></div>`).join('') : '<div class="none">Stock data unavailable for this sector.</div>'}
-      </article>`;
+    const f = C.FILTERS[st.ideaF], fname = IDEA_F.find(x => x[0] === st.ideaF)[1];
+    const secScore = sym => Math.max(0, ...(st.secOf.get(sym) || []).map(s => s.score));
+    const brk = [...st.stocks.values()].filter(s => C.FILTERS.brk(s.m) && s.m.trend === 'Uptrend' && (s.m.rsi ?? 0) >= 50 && secScore(s.sym) >= 50)
+      .sort((a, b) => b.score - a.score).slice(0, 12);
+    const brkHtml = `<article class="card idea"><header><div><h2>Breakout watch</h2><span class="mut" style="font-size:13px">Across all ${st.br.N} stocks: at or near a 52-week high on above-average volume, in an uptrend, in a sector scoring 50+</span></div></header>
+      <div class="thead" style="--cols:minmax(150px,1.7fr) 58px 92px 84px 70px 110px 0.9fr">${IDX_COLS.map(l => `<div>${l}</div>`).join('')}</div>
+      ${brk.length ? brk.map(s => { const p = primary(s.sym); return ideaRow(s, p && p.short); }).join('') : '<div class="none">No stocks match right now. This is normal in quiet or weak markets.</div>'}</article>`;
+    const blocks = st.sectors.slice(0, 8).map(s => {
+      const rows = s.def.m.map(b => st.stocks.get(b + '.NS')).filter(x => x && f(x.m)).sort((a, b) => b.score - a.score).slice(0, 5);
+      return `<article class="card idea"><header><div><button class="nm big" data-open="sector|${esc(s.name)}"><b>${esc(s.short)}</b></button><span class="mut" style="font-size:13px">Sector score ${s.score} · ${s.label}</span></div><span class="pill ${s.tone}">${quadOf(s)}</span></header>
+        <div class="thead" style="--cols:minmax(150px,1.7fr) 58px 92px 84px 70px 110px 0.9fr">${IDX_COLS.map(l => `<div>${l}</div>`).join('')}</div>
+        ${rows.length ? rows.map(r => ideaRow(r)).join('') : `<div class="none">No stocks here match “${fname}”.</div>`}</article>`;
     }).join('');
-    return `<h1>Stock Ideas</h1><p class="sub">Stocks inside the six strongest sectors, ordered by their own Strength Score. These are starting points for chart review, not buy signals.</p>${blocks}`;
+    return `<h1>Stock Ideas</h1><p class="sub">Starting points for chart review, not buy signals. Always check the chart and set a stop.</p>${brkHtml}
+      <div class="row section"><h2>Strongest sectors</h2>${chips('idea', IDEA_F, st.ideaF)}</div>${blocks}`;
   }
 
+  /* ----- stocks ranking ----- */
+  function stockList() {
+    const q = st.sq.trim().toLowerCase(), k = st.ssort;
+    let l = [...st.stocks.values()].filter(s => (!q || s.name.toLowerCase().includes(q) || s.sym.toLowerCase().includes(q)) && (!st.sind || s.ind === st.sind));
+    const key = { score: s => s.score, rsi: s => s.m.rsi ?? 0, r1d: s => s.m.r1d ?? -1e9, r1m: s => s.m.r1m ?? -1e9, r3m: s => s.m.r3m ?? -1e9, distHi: s => s.m.distHi, vol: s => s.m.volRatio ?? 0 }[k];
+    l.sort(k === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => key(b) - key(a));
+    return l;
+  }
+  function stockRows() {
+    const l = stockList(), shown = l.slice(0, st.spage * 50);
+    if (!l.length) return `<div class="empty">No stocks match.</div>`;
+    const cols = '34px minmax(160px,1.8fr) 92px 72px 54px 72px 72px 84px 106px 76px';
+    return thead(cols, ['#', 'Stock', 'Price', '1D', 'RSI', '1M', '3M', 'Score', 'Trend', 'vs 52W high']) + shown.map((s, i) => trow(cols,
+      cell('Rank', i + 1, 'rank xs') + nameCell('stock', s.key, s.name, s.ind || s.sym, star(s.key)) + cell('Price', '₹' + n2(s.m.last)) +
+      cell('1D', `<span class="${cls(s.m.r1d)}">${pct(s.m.r1d)}</span>`) + cell('RSI', f1(s.m.rsi)) + cell('1M', `<span class="${cls(s.m.r1m)}">${pct(s.m.r1m)}</span>`) +
+      cell('3M', `<span class="${cls(s.m.r3m)}">${pct(s.m.r3m)}</span>`) + scoreCell(s.score, C.label(s.score), C.tone(s.score)) + cell('Trend', trendBadge(s.m.trend)) +
+      cell('vs 52W high', `<span class="${s.m.distHi > -5 ? 'up' : ''}">${pct(s.m.distHi)}</span>`))).join('') +
+      (l.length > shown.length ? `<div class="more"><button class="btn" data-more>Show 50 more (${l.length - shown.length} left)</button></div>` : '');
+  }
+  function viewStocks() {
+    if (!st.stocks.size) return loadingView();
+    const inds = [...new Set([...st.stocks.values()].map(s => s.ind).filter(Boolean))].sort();
+    return `<div class="row"><div><h1>Stocks</h1><p class="sub" style="margin:0">${st.stocks.size} stocks ranked by Strength Score. Tap a name for its chart, ☆ to watch.</p></div>${dlBtn('stocks')}</div>
+      <div class="row"><div class="ctrl"><input id="sq" type="search" placeholder="Search name or symbol" value="${esc(st.sq)}" aria-label="Search stocks">
+        <select id="sind" aria-label="Industry"><option value="">All industries</option>${inds.map(i => `<option ${st.sind === i ? 'selected' : ''}>${esc(i)}</option>`).join('')}</select>
+        <select id="ssort" aria-label="Sort by">${[['score', 'Strength'], ['rsi', 'RSI'], ['r1d', '1 day'], ['r1m', '1 month'], ['r3m', '3 month'], ['distHi', 'Closest to 52W high'], ['vol', 'Volume surge'], ['name', 'Name']].map(([v, n]) => `<option value="${v}" ${st.ssort === v ? 'selected' : ''}>Sort: ${n}</option>`).join('')}</select></div>${legend}</div>
+      <div class="list" id="stockList">${stockRows()}</div>`;
+  }
+
+  /* ----- ETFs ----- */
+  function etfRows() {
+    let l = st.etfs.filter(e => st.ecat === 'All' || e.cat === st.ecat);
+    const k = st.esort, key = { score: e => e.score, rsi: e => e.m.rsi ?? 0, r1d: e => e.m.r1d ?? -1e9, r1m: e => e.m.r1m ?? -1e9, r3m: e => e.m.r3m ?? -1e9 }[k];
+    l = [...l].sort(k === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => key(b) - key(a));
+    if (!l.length) return `<div class="empty">No ETFs in this group.</div>`;
+    const cols = 'minmax(170px,1.8fr) 92px 72px 54px 72px 72px 84px 106px 76px';
+    return thead(cols, ['ETF', 'Price', '1D', 'RSI', '1M', '3M', 'Score', 'Trend', 'vs 52W high']) + l.map(e => trow(cols,
+      nameCell('etf', e.key, e.name, e.sym + ' · ' + e.cat, star(e.key)) + cell('Price', '₹' + n2(e.m.last)) + cell('1D', `<span class="${cls(e.m.r1d)}">${pct(e.m.r1d)}</span>`) +
+      cell('RSI', f1(e.m.rsi)) + cell('1M', `<span class="${cls(e.m.r1m)}">${pct(e.m.r1m)}</span>`) + cell('3M', `<span class="${cls(e.m.r3m)}">${pct(e.m.r3m)}</span>`) +
+      scoreCell(e.score, C.label(e.score), C.tone(e.score)) + cell('Trend', trendBadge(e.m.trend)) + cell('vs 52W high', `<span class="${e.m.distHi > -5 ? 'up' : ''}">${pct(e.m.distHi)}</span>`))).join('');
+  }
+  function viewETFs() {
+    if (!st.sectors.length) return loadingView();
+    if (!st.etfs.length) return `<h1>ETFs</h1><div class="empty">No ETF data yet. It appears after the next daily data update.</div>`;
+    const cats = ['All', ...new Set(st.etfs.map(e => e.cat))];
+    const sorted = [...st.etfs].sort((a, b) => b.score - a.score), best = sorted[0], worst = sorted[sorted.length - 1];
+    const card = (t, e) => `<div class="card"><h3>${t}</h3><button class="nm big" data-open="etf|${esc(e.key)}"><b>${esc(e.name)}</b></button><div class="kv"><span>Strength score</span><b class="${C.tone(e.score)}">${e.score} · ${C.label(e.score)}</b></div><div class="kv"><span>3-month</span><b class="${cls(e.m.r3m)}">${pct(e.m.r3m)}</b></div></div>`;
+    return `<div class="row"><div><h1>ETFs</h1><p class="sub" style="margin:0">${st.etfs.length} exchange-traded funds ranked with the same Strength Score. Useful for sector, gold and global exposure.</p></div>${dlBtn('etfs')}</div>
+      <div class="grid g2" style="margin-bottom:14px">${card('Strongest ETF', best)}${card('Weakest ETF', worst)}</div>
+      <div class="row">${chips('ecat', cats.map(c => [c, c]), st.ecat)}<div class="ctrl"><select id="esort" aria-label="Sort by">${[['score', 'Strength'], ['rsi', 'RSI'], ['r1d', '1 day'], ['r1m', '1 month'], ['r3m', '3 month'], ['name', 'Name']].map(([v, n]) => `<option value="${v}" ${st.esort === v ? 'selected' : ''}>Sort: ${n}</option>`).join('')}</select></div></div>
+      <div class="list" id="etfList">${etfRows()}</div>`;
+  }
+
+  /* ----- watchlist ----- */
   function watchRows() {
-    if (!st.watch.length) return `<div class="empty">Your watchlist is empty. Add an NSE symbol such as RELIANCE or TCS.</div>`;
-    const sectorOf = new Map();
-    S.SECTORS.forEach(d => d.stocks.forEach(([s]) => { if (!sectorOf.has(s + '.NS')) sectorOf.set(s + '.NS', d.short); }));
-    return st.watch.map(key => {
-      const ser = st.series.get(key), disp = key.replace(/\.NS$/, '');
-      const name = esc(disp);
-      const rm = `<button class="x wx" data-del="${esc(key)}" aria-label="Remove ${name}">×</button>`;
-      if (!ser || ser.c.length < 15) return `<div class="wrow"><div class="wn"><b>${name}</b></div>${rm}<div class="mut" style="grid-column:1/-1">Data unavailable. Try refreshing.</div></div>`;
-      const m = C.metrics(ser, st.bm), sc = C.score(m);
-      return `<div class="wrow"><div class="wn"><b>${name}</b></div>
-        <div data-l="Sector">${esc(sectorOf.get(key) || '–')}</div>
-        <div data-l="Price">₹${n2(m.last)}</div><div data-l="Today" class="${cls(m.r1d)}">${pct(m.r1d)}</div>
-        <div data-l="RSI">${f1(m.rsi)}</div><div data-l="Trend">${trendBadge(m.trend)}</div>
-        ${scoreCell(sc, C.label(sc), C.tone(sc)).replace('class="c score', 'class="c wscore score')}${rm}</div>`;
+    if (!st.watch.length) return `<div class="empty">Your watchlist is empty. Add a Nifty 500 stock or ETF by symbol, or tap ☆ anywhere in the app.</div>`;
+    const items = st.watch.map(w => ({ w, x: info(w.k) }));
+    const k = st.wsort;
+    items.sort((a, b) => {
+      if (k === 'added') return b.w.t - a.w.t;
+      if (!a.x) return 1; if (!b.x) return -1;
+      if (k === 'name') return a.w.k.localeCompare(b.w.k);
+      const v = o => k === 'score' ? o.x.score : k === 'rsi' ? o.x.m.rsi ?? 0 : k === 'r1d' ? o.x.m.r1d ?? -1e9 : o.x.m.distHi;
+      return v(b) - v(a);
+    });
+    const cols = 'minmax(150px,1.5fr) 92px 72px 54px 84px 106px 130px 40px';
+    return thead(cols, ['Stock', 'Price', '1D', 'RSI', 'Strength', 'Trend', 'Target / stop', '']) + items.map(({ w, x }) => {
+      const nm = w.k.replace(/\.NS$/, '');
+      const edit = `<button class="x" data-edit="${esc(w.k)}" aria-label="Edit ${esc(nm)}">✎</button>`;
+      if (!x) return trow(cols, nameCell('stock', w.k, nm, 'Data unavailable. Try refreshing.', '') + cell('', '') + cell('', '') + cell('', '') + cell('', '') + cell('', '') + cell('', '') + edit);
+      const m = x.m;
+      const lv = (w.target != null ? `<div class="${m.last >= w.target ? 'up' : ''}">${m.last >= w.target ? 'Target hit' : 'Target ' + pct((w.target / m.last - 1) * 100)}</div>` : '') +
+        (w.stop != null ? `<div class="${m.last <= w.stop ? 'down' : ''}">${m.last <= w.stop ? 'Stop hit' : 'Stop ' + pct((w.stop / m.last - 1) * 100)}</div>` : '');
+      return trow(cols, nameCell(x.kind, w.k, nm === x.title ? nm : x.title, w.note || x.sub, '') + cell('Price', '₹' + n2(m.last)) + cell('1D', `<span class="${cls(m.r1d)}">${pct(m.r1d)}</span>`) +
+        cell('RSI', f1(m.rsi)) + scoreCell(x.score, C.label(x.score), C.tone(x.score), 'Strength') + cell('Trend', trendBadge(m.trend)) + cell('Levels', lv || '<span class="mut">Not set</span>') + edit);
     }).join('');
   }
   function viewWatchlist() {
-    return `<h1>Watchlist</h1><p class="sub">Saved in this browser only. Clearing site data removes it.</p>
-      <form class="add" id="wform"><input id="wsym" placeholder="NSE symbol, e.g. RELIANCE" autocomplete="off" autocapitalize="characters" aria-label="Stock symbol" maxlength="20">
-        <button class="btn primary" type="submit" ${st.adding ? 'disabled' : ''}>${st.adding ? 'Adding…' : 'Add stock'}</button></form>
-      <div class="whead"><div>Stock</div><div>Sector</div><div>Price</div><div>Today</div><div>RSI</div><div>Trend</div><div>Strength</div><div></div></div>
+    const opts = [...st.stocks.values()].map(s => `<option value="${esc(s.sym)}">${esc(s.name)}</option>`).join('') + st.etfs.map(e => `<option value="${esc(e.sym)}">${esc(e.name)}</option>`).join('');
+    return `<div class="row"><div><h1>Watchlist</h1><p class="sub" style="margin:0">Saved in this browser only. Clearing site data removes it. Tap ✎ to add a note, target or stop; alerts use them.</p></div>${dlBtn('watch')}</div>
+      <form class="add" id="wform"><input id="wsym" list="symlist" placeholder="Symbol, e.g. RELIANCE" autocomplete="off" autocapitalize="characters" aria-label="Stock symbol" maxlength="24">
+        <datalist id="symlist">${opts}</datalist><button class="btn primary" type="submit" ${st.adding ? 'disabled' : ''}>${st.adding ? 'Adding…' : 'Add'}</button></form>
+      <div class="row"><span class="mut">${st.watch.length} item${st.watch.length === 1 ? '' : 's'}</span><div class="ctrl"><select id="wsort" aria-label="Sort by">${[['added', 'Recently added'], ['score', 'Strength'], ['rsi', 'RSI'], ['r1d', '1 day change'], ['distHi', 'Closest to 52W high'], ['name', 'Name']].map(([v, n]) => `<option value="${v}" ${st.wsort === v ? 'selected' : ''}>Sort: ${n}</option>`).join('')}</select></div></div>
       <div class="list" id="wlist">${watchRows()}</div>`;
   }
 
-  const VIEWS = { dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, watchlist: viewWatchlist };
+  /* ----- alerts ----- */
+  function viewAlerts() {
+    const A = st.al, groups = new Map();
+    A.items.forEach(i => { const k = i.d != null ? fdate(i.d, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Earlier'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+    const icon = { sector: '◐', watch: '★', breakout: '▲' };
+    const list = A.items.length ? [...groups].map(([d, items]) => `<h3 class="gh">${d}</h3>` + items.map(i => `<button class="alert ${st.seen.has(i.id) ? 'new' : ''}" data-open="${esc(i.ref)}"><span class="ai ${i.type}">${icon[i.type] || '•'}</span><span>${esc(i.text)}</span></button>`).join('')).join('')
+      : `<div class="empty">No alerts yet. Alerts are created when the daily data changes the picture, for example a sector moving into Leading or a watchlist stock hitting its target. Open the app after each market day to see them.</div>`;
+    return `<div class="row"><div><h1>Alerts</h1><p class="sub" style="margin:0">Checked each time new end-of-day data arrives. They appear here and on the bell icon, in this browser only.</p></div>
+      ${A.items.length ? '<button class="btn" data-clearal>Clear all</button>' : ''}</div>
+      <div class="list alerts">${list}</div>
+      <section class="section card"><h2>What to alert me about</h2><div class="rules">${RULES.map(([k, n]) => `<label class="rule"><input type="checkbox" data-rule="${k}" ${A.rules[k] ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></section>`;
+  }
+
+  const VIEWS = { dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, stocks: viewStocks, etfs: viewETFs, watchlist: viewWatchlist, alerts: viewAlerts };
+
+  /* ---------------- chart modal ---------------- */
+  function drawChart(ser, days) {
+    const c = ser.c, n = c.length, N = Math.min(days, n), s0 = n - N;
+    const a20 = C.smaArr(c, 20), a50 = C.smaArr(c, 50), rs = C.rsiArr(c);
+    const W = 360, L = 4, R = 48, T = 8, H1 = 190, G = 16, H2 = 62, y0 = T + H1 + G, TH = y0 + H2 + 20;
+    let lo = Infinity, hi = -Infinity;
+    for (let i = s0; i < n; i++) for (const v of [c[i], a20[i], a50[i]]) if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+    const X = i => L + (i - s0) / (N - 1) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * H1, YR = v => y0 + (1 - v / 100) * H2;
+    const path = (arr, fy) => { let d = '', pen = false; for (let i = s0; i < n; i++) { const v = arr[i]; if (v == null) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + fy(v).toFixed(1); pen = true; } return d; };
+    const fmt = v => v >= 1000 ? Math.round(v).toLocaleString('en-IN') : v.toFixed(v >= 100 ? 0 : 1);
+    let g = '';
+    for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="gl"/><text x="${W - R + 4}" y="${(y + 3).toFixed(1)}" class="tk">${fmt(v)}</text>`; }
+    const pp0 = path(c, Y);
+    g += `<path d="${pp0}L${X(n - 1).toFixed(1)} ${T + H1}L${X(s0).toFixed(1)} ${T + H1}Z" class="area"/><path d="${pp0}" class="ln p"/><path d="${path(a50, Y)}" class="ln s50"/><path d="${path(a20, Y)}" class="ln s20"/>`;
+    g += `<line x1="${L}" x2="${W - R}" y1="${YR(70)}" y2="${YR(70)}" class="gl dash"/><line x1="${L}" x2="${W - R}" y1="${YR(30)}" y2="${YR(30)}" class="gl dash"/><path d="${path(rs, YR)}" class="ln r"/>
+      <text x="${W - R + 4}" y="${YR(70) + 3}" class="tk">70</text><text x="${W - R + 4}" y="${YR(30) + 3}" class="tk">30</text><text x="${L}" y="${y0 + 9}" class="tk">RSI</text>`;
+    [0, Math.floor((N - 1) / 2), N - 1].forEach((k, j) => { g += `<text x="${X(s0 + k).toFixed(1)}" y="${TH - 4}" class="tk" text-anchor="${j === 0 ? 'start' : j === 2 ? 'end' : 'middle'}">${fdate(ser.t[s0 + k])}</text>`; });
+    g += `<line id="xh" y1="${T}" y2="${y0 + H2}" class="xh" style="display:none"/>`;
+    st.cd = { ser, a20, a50, rs, s0, N, L, R, W };
+    return `<svg viewBox="0 0 ${W} ${TH}" class="cht-svg" role="img" aria-label="Price chart with 20 and 50 day averages and RSI">${g}</svg>`;
+  }
+  function stat(l, v, c = '') { return `<div class="st"><span>${l}</span><b class="${c}">${v}</b></div>`; }
+  function chartBody(x, days) {
+    const m = x.m;
+    return `<div class="ro" id="ro">Drag on the chart to read values</div><div class="cht">${drawChart(x.ser, days)}</div>
+      <div class="legend" style="margin:4px 0 10px"><span><i style="background:var(--accent)"></i>Price</span><span><i style="background:var(--mid)"></i>20-day avg</span><span><i style="background:var(--violet)"></i>50-day avg</span></div>
+      <div class="stats">${stat('Strength', x.score + ' · ' + C.label(x.score), C.tone(x.score))}${stat('RSI', f1(m.rsi))}${stat('1 month', pct(m.r1m), cls(m.r1m))}${stat('3 months', pct(m.r3m), cls(m.r3m))}
+        ${stat('vs Nifty (3M)', pp(m.rel3m), cls(m.rel3m))}${stat('From 52W high', pct(m.distHi), m.distHi > -5 ? 'up' : '')}${stat('52W range', fmtRange(m))}${stat('Volume vs avg', m.volRatio ? m.volRatio.toFixed(1) + '×' : '–')}</div>`;
+  }
+  const fmtRange = m => '₹' + Math.round(m.lo52).toLocaleString('en-IN') + ' – ' + Math.round(m.hi52).toLocaleString('en-IN');
+  function openChart(kind, key) {
+    let x;
+    if (kind === 'sector') {
+      const s = st.sectors.find(v => v.name === key); if (!s) return;
+      x = { kind, key, title: s.short, sub: 'Sector · ' + (s.source === 'Index' ? 'index data' : 'basket of ' + s.def.m.length + ' stocks') + ' · ' + quadOf(s), ser: s.ser, m: s.m, score: s.score };
+    } else x = info(key);
+    if (!x) { toast('No data for that symbol.'); return; }
+    st.chartX = x; st.chartDays = 126;
+    showModal(`<header class="mh"><div><h2>${esc(x.title)}</h2><div class="mut">${esc(x.sub)}</div></div><button class="x" data-close aria-label="Close">✕</button></header>
+      <div class="mp"><b>${x.kind === 'sector' ? n2(x.m.last) : '₹' + n2(x.m.last)}</b><span class="${cls(x.m.r1d)}">${pct(x.m.r1d)} today</span> ${x.kind === 'sector' ? '' : tagHTML(x.m)}</div>
+      <div class="seg" role="group" aria-label="Range">${[[63, '3M'], [126, '6M'], [252, '1Y']].map(([d, l]) => `<button data-range="${d}" class="${d === 126 ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div id="chartbody">${chartBody(x, 126)}</div>
+      ${x.kind === 'sector' ? `<div class="mf"><button class="btn primary" data-sectorstocks="${esc(key)}">See its stocks</button></div>` : `<div class="mf"><button class="btn primary" data-star="${esc(x.key)}" id="mstar">${inW(x.key) ? '★ In watchlist' : '☆ Add to watchlist'}</button></div>`}`);
+  }
+  function openEditor(key) {
+    const w = st.watch.find(v => v.k === key); if (!w) return;
+    const x = info(key);
+    showModal(`<header class="mh"><div><h2>${esc(key.replace(/\.NS$/, ''))}</h2><div class="mut">${x ? 'Last price ₹' + n2(x.m.last) : ''}</div></div><button class="x" data-close aria-label="Close">✕</button></header>
+      <form id="eform" data-key="${esc(key)}" class="eform"><label>Note<input name="note" maxlength="120" value="${esc(w.note)}" placeholder="Why you are watching it"></label>
+      <label>Target price (₹)<input name="target" inputmode="decimal" value="${w.target ?? ''}" placeholder="Optional"></label>
+      <label>Stop price (₹)<input name="stop" inputmode="decimal" value="${w.stop ?? ''}" placeholder="Optional"></label>
+      <div class="mf"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-rmw="${esc(key)}">Remove</button></div></form>`);
+  }
+  function showModal(html) { const m = $('#modal'); $('.sheet', m).innerHTML = html; m.hidden = false; document.body.classList.add('noscroll'); $('.sheet', m).scrollTop = 0; }
+  function closeModal() { const m = $('#modal'); if (m.hidden) return; m.hidden = true; document.body.classList.remove('noscroll'); st.cd = null; }
+  function xhair(e) {
+    const svg = e.target.closest && e.target.closest('.cht-svg'); if (!svg || !st.cd) return;
+    const g = st.cd, rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * g.W;
+    let i = Math.round((x - g.L) / (g.W - g.L - g.R) * (g.N - 1)); i = Math.max(0, Math.min(g.N - 1, i));
+    const k = g.s0 + i, xx = g.L + i / (g.N - 1) * (g.W - g.L - g.R), ln = $('#xh', svg);
+    ln.setAttribute('x1', xx); ln.setAttribute('x2', xx); ln.style.display = '';
+    $('#ro').innerHTML = `<b>${fdate(g.ser.t[k], { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' })}</b> · ${n2(g.ser.c[k])} · 20d ${g.a20[k] != null ? n2(g.a20[k]) : '–'} · 50d ${g.a50[k] != null ? n2(g.a50[k]) : '–'} · RSI ${g.rs[k] != null ? g.rs[k].toFixed(0) : '–'}`;
+  }
 
   /* ---------------- shell ---------------- */
   function render() {
     $('#view').innerHTML = VIEWS[st.route]();
-    document.querySelectorAll('#nav a').forEach(a => {
-      const on = a.dataset.r === st.route;
-      a.classList.toggle('on', on);
-      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-    });
+    $$('#nav a').forEach(a => { const on = a.dataset.r === st.route; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    $('#bell').classList.toggle('on', st.route === 'alerts');
   }
   function chrome() {
-    const src = $('#src');
-    src.hidden = !st.loaded;
-    src.textContent = st.demo ? 'Demo data' : 'Live · Yahoo Finance';
-    src.className = 'chip' + (st.demo ? ' demo' : '');
-    $('#stamp').textContent = st.updated ? 'Updated ' + new Date(st.updated).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
-    const b = $('#banner');
-    b.hidden = !st.demo;
-    b.innerHTML = st.demo ? 'Live data could not be reached, so sample numbers are shown. Open the app from Netlify or run <code>server.py</code> for reliable live data. <button class="btn" data-retry>Retry</button>' : '';
+    const src = $('#src'); src.hidden = !st.loaded;
+    src.textContent = st.demo ? 'Demo data' : st.source === 'snapshot' ? 'Live data' : 'Limited data';
+    src.className = 'chip' + (st.demo || st.source !== 'snapshot' ? ' demo' : '');
+    const dd = dataDate();
+    $('#stamp').textContent = dd ? 'Prices as of ' + fdate(dd) : '';
+    const b = $('#banner'), age = dd ? (Date.now() / DAY - dd) : 0;
+    let msg = '';
+    if (st.demo) msg = 'Live data could not be reached, so sample numbers are shown. <button class="btn" data-retry>Retry</button>';
+    else if (st.source !== 'snapshot') msg = 'data.json was not found, so only a small built-in stock list is shown. Run the “Update market data” job on GitHub (Actions tab), then refresh. <button class="btn" data-retry>Retry</button>';
+    else if (age > 5) msg = 'These prices are ' + Math.floor(age) + ' days old. Open the Actions tab on GitHub and check that “Update market data” is running.';
+    b.hidden = !msg; b.innerHTML = msg;
+    const u = unread(), bd = $('#badge'); bd.hidden = !u; bd.textContent = u > 9 ? '9+' : u;
   }
-  function toast(msg) {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200);
-  }
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200); }
   function route() {
     const r = (location.hash.replace(/^#\/?/, '') || 'dashboard').split('?')[0];
     st.route = VIEWS[r] ? r : 'dashboard';
-    render(); window.scrollTo(0, 0);
+    if (st.route === 'alerts') { st.seen = new Set(st.al.items.filter(i => !i.read).map(i => i.id)); st.al.items.forEach(i => { i.read = true; }); saveAl(); }
+    closeModal(); render(); chrome(); window.scrollTo(0, 0);
   }
-
-  async function load(force) {
+  async function load() {
     if (st.loading) return;
-    st.loading = true;
-    $('#refresh').classList.add('spin');
+    st.loading = true; $('#refresh').classList.add('spin');
     const bar = $('#progress'), fill = $('i', bar);
     if (!st.sectors.length) render();
-    bar.hidden = false; fill.style.width = '4%';
+    bar.hidden = false; fill.style.width = '6%';
     try {
-      const res = await S.data.loadAll(force, (d, t) => { fill.style.width = (4 + d / t * 96) + '%'; }, st.watch);
-      st.series = res.series; st.demo = res.demo; st.updated = res.updated; st.loaded = true;
+      const res = await S.data.loadAll((d, t) => { fill.style.width = (6 + d / t * 94) + '%'; });
+      st.series = res.series; st.D = res.D; st.meta = res.meta; st.demo = res.demo; st.updated = res.updated; st.source = res.source; st.loaded = true;
       compute();
+      for (const w of st.watch) if (!st.series.has(w.k) && !st.demo) { const r = await S.data.loadExtra(w.k); if (r) { const a = S.data.alignTo(r, st.D); if (a) st.series.set(w.k, a); } }
+      genAlerts();
     } catch (e) { console.error(e); toast('Something went wrong while loading data.'); }
-    st.loading = false;
-    $('#refresh').classList.remove('spin');
-    bar.hidden = true;
+    st.loading = false; $('#refresh').classList.remove('spin'); bar.hidden = true;
+    if (st.route === 'alerts') { st.seen = new Set(st.al.items.filter(i => !i.read).map(i => i.id)); st.al.items.forEach(i => { i.read = true; }); saveAl(); }
     chrome(); render();
   }
 
-  /* ---------------- watchlist actions ---------------- */
+  /* ---------------- actions ---------------- */
+  function toggleWatch(key) {
+    if (inW(key)) st.watch = st.watch.filter(w => w.k !== key); else st.watch.unshift({ k: key, note: '', target: null, stop: null, t: Date.now() });
+    saveW(); toast(inW(key) ? 'Added to watchlist' : 'Removed from watchlist');
+  }
   async function addWatch(raw) {
     const sym = raw.trim().toUpperCase().replace(/\s+/g, '');
-    if (!/^[A-Z0-9&\-.^]{1,20}$/.test(sym)) { toast('Enter a valid NSE symbol, such as TCS.'); return; }
+    if (!/^[A-Z0-9&\-.^]{1,24}$/.test(sym)) { toast('Enter a valid NSE symbol, such as TCS.'); return; }
     const key = sym.includes('.') || sym.startsWith('^') ? sym : sym + '.NS';
-    if (st.watch.includes(key)) { toast(sym + ' is already in your watchlist.'); return; }
-    st.adding = true; render();
-    let ser = st.series.get(key) || (st.demo ? S.data.demoSeries(key) : await S.data.fetchSeries(key));
-    st.adding = false;
-    if (!ser) { render(); toast('Could not find ' + sym + '. Check the NSE symbol and try again.'); return; }
-    st.series.set(key, ser);
-    if (!st.demo) S.data.cachePut(key, ser);
-    st.watch.push(key); jset(WL, st.watch);
-    render();
+    if (inW(key)) { toast(sym + ' is already in your watchlist.'); return; }
+    if (!st.series.has(key)) {
+      st.adding = true; render();
+      const r = st.demo ? S.data.demoSeries(key) : await S.data.loadExtra(key); st.adding = false;
+      const a = r && S.data.alignTo(r, st.D);
+      if (!a) { render(); toast(sym + ' was not found. Only Nifty 500 stocks and the listed ETFs update daily.'); return; }
+      st.series.set(key, a);
+    }
+    st.watch.unshift({ k: key, note: '', target: null, stop: null, t: Date.now() }); saveW(); render();
+  }
+  function exportCsv(which) {
+    const d = new Date().toISOString().slice(0, 10);
+    if (which === 'sectors') csvOut(`sectors-${d}.csv`, [['Rank', 'Sector', 'Score', 'Class', 'RSI', '1M %', '3M %', 'RS vs Nifty 3M pp', 'Trend', 'Rotation']].concat(st.sectors.map(s => [s.rank, s.short, s.score, s.label, r1(s.m.rsi), r1(s.m.r1m), r1(s.m.r3m), r1(s.m.rel3m), s.m.trend, quadOf(s)])));
+    if (which === 'stocks') csvOut(`stocks-${d}.csv`, [['Rank', 'Symbol', 'Name', 'Industry', 'Price', '1D %', 'RSI', '1M %', '3M %', 'Score', 'Trend', 'From 52W high %', 'Volume x']].concat(stockList().map((s, i) => [i + 1, s.sym, s.name, s.ind, r1(s.m.last), r1(s.m.r1d), r1(s.m.rsi), r1(s.m.r1m), r1(s.m.r3m), s.score, s.m.trend, r1(s.m.distHi), r1(s.m.volRatio)])));
+    if (which === 'etfs') csvOut(`etfs-${d}.csv`, [['Symbol', 'Name', 'Category', 'Price', '1D %', 'RSI', '1M %', '3M %', 'Score', 'Trend']].concat([...st.etfs].sort((a, b) => b.score - a.score).map(e => [e.sym, e.name, e.cat, r1(e.m.last), r1(e.m.r1d), r1(e.m.rsi), r1(e.m.r1m), r1(e.m.r3m), e.score, e.m.trend])));
+    if (which === 'watch') csvOut(`watchlist-${d}.csv`, [['Symbol', 'Price', 'RSI', 'Score', 'Trend', 'Target', 'Stop', 'Note']].concat(st.watch.map(w => { const x = info(w.k); return [w.k.replace(/\.NS$/, ''), x && r1(x.m.last), x && r1(x.m.rsi), x && x.score, x && x.m.trend, w.target, w.stop, w.note]; })));
   }
 
   /* ---------------- events ---------------- */
   document.addEventListener('click', e => {
-    const t = e.target;
-    const tf = t.closest('[data-tf]');
-    if (tf) { st.tf = tf.dataset.tf; render(); return; }
-    const tile = t.closest('[data-tile]');
-    if (tile) { st.q = tile.dataset.tile; st.sort = 'score'; location.hash = '#/sectors'; return; }
-    const del = t.closest('[data-del]');
-    if (del) { st.watch = st.watch.filter(k => k !== del.dataset.del); jset(WL, st.watch); render(); return; }
-    if (t.closest('[data-reset]')) { st.override = {}; jset(OVR, st.override); render(); return; }
-    if (t.closest('[data-retry]') || t.closest('#refresh')) load(true);
+    const t = e.target, up = s => t.closest(s);
+    let el;
+    if ((el = up('[data-star]'))) {
+      e.stopPropagation(); const k = el.dataset.star; toggleWatch(k);
+      const ms = $('#mstar'); if (ms) ms.textContent = inW(k) ? '★ In watchlist' : '☆ Add to watchlist';
+      if (!$('#modal').hidden) $$('.star', $('#view')).forEach(b => { b.classList.toggle('on', inW(b.dataset.star)); b.textContent = inW(b.dataset.star) ? '★' : '☆'; });
+      else render();
+      return;
+    }
+    if ((el = up('[data-edit]'))) { openEditor(el.dataset.edit); return; }
+    if (up('[data-close]') || t.id === 'modal') { closeModal(); return; }
+    if ((el = up('[data-rmw]'))) { st.watch = st.watch.filter(w => w.k !== el.dataset.rmw); saveW(); closeModal(); render(); toast('Removed'); return; }
+    if ((el = up('[data-open]'))) {
+      const [kind, ...rest] = el.dataset.open.split('|'), key = rest.join('|');
+      if (kind === 'sector' && st.route === 'alerts') { openChart('sector', key); return; }
+      openChart(kind, key); return;
+    }
+    if ((el = up('[data-range]'))) { st.chartDays = +el.dataset.range; $$('[data-range]').forEach(b => b.classList.toggle('on', b === el)); $('#chartbody').innerHTML = chartBody(st.chartX, st.chartDays); return; }
+    if ((el = up('[data-sectorstocks]'))) { closeModal(); st.sq = ''; st.sind = ''; st.ideaF = 'all'; location.hash = '#/ideas'; return; }
+    if ((el = up('[data-tf]'))) { st.tf = el.dataset.tf; render(); return; }
+    if ((el = up('[data-chip]'))) { const [g, v] = el.dataset.chip.split('|'); if (g === 'idea') st.ideaF = v; if (g === 'ecat') st.ecat = v; render(); return; }
+    if ((el = up('[data-rot]'))) { st.rotView = el.dataset.rot; render(); return; }
+    if ((el = up('[data-sel]'))) { st.rotSel = el.dataset.sel; render(); return; }
+    if (up('[data-more]')) { st.spage++; $('#stockList').innerHTML = stockRows(); return; }
+    if ((el = up('[data-csv]'))) { exportCsv(el.dataset.csv); return; }
+    if (up('[data-reset]')) { st.override = {}; jset(OVR, st.override); render(); return; }
+    if (up('[data-clearal]')) { st.al.items = []; saveAl(); render(); chrome(); return; }
+    if (up('#bell')) { location.hash = '#/alerts'; return; }
+    if (up('[data-retry]') || up('#refresh')) load();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    const g = e.target.closest && e.target.closest('.grip');
+    if (g && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      const card = g.closest('.rcard'), cur = card.closest('.panel').dataset.quad;
+      setOverride(card.dataset.sector, QUADS[(QUADS.findIndex(q => q[0] === cur) + 1) % 4][0]);
+      return;
+    }
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.srow')) e.target.click();
   });
   document.addEventListener('submit', e => {
-    if (e.target.id === 'wform') { e.preventDefault(); const i = $('#wsym'); const v = i.value; i.value = ''; addWatch(v); }
+    const f = e.target;
+    if (f.id === 'wform') { e.preventDefault(); const i = $('#wsym'), v = i.value; i.value = ''; addWatch(v); }
+    if (f.id === 'eform') {
+      e.preventDefault(); const w = st.watch.find(v => v.k === f.dataset.key), d = new FormData(f), num = s => { const n = parseFloat(String(s).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : null; };
+      if (w) { w.note = String(d.get('note') || '').trim(); w.target = num(d.get('target')); w.stop = num(d.get('stop')); saveW(); }
+      closeModal(); render(); toast('Saved');
+    }
   });
   document.addEventListener('input', e => {
-    if (e.target.id === 'q') { st.q = e.target.value; $('#sectorList').innerHTML = sectorRows(); }
+    const id = e.target.id;
+    if (id === 'q') { st.q = e.target.value; $('#sectorList').innerHTML = sectorRows(); }
+    if (id === 'sq') { st.sq = e.target.value; st.spage = 1; $('#stockList').innerHTML = stockRows(); }
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'sort') { st.sort = e.target.value; $('#sectorList').innerHTML = sectorRows(); }
+    const t = e.target, id = t.id;
+    if (id === 'sort') { st.sort = t.value; $('#sectorList').innerHTML = sectorRows(); }
+    if (id === 'sind') { st.sind = t.value; st.spage = 1; $('#stockList').innerHTML = stockRows(); }
+    if (id === 'ssort') { st.ssort = t.value; st.spage = 1; $('#stockList').innerHTML = stockRows(); }
+    if (id === 'esort') { st.esort = t.value; $('#etfList').innerHTML = etfRows(); }
+    if (id === 'wsort') { st.wsort = t.value; $('#wlist').innerHTML = watchRows(); }
+    if (id === 'rotpick') { st.rotSel = t.value; render(); }
+    if (t.dataset && t.dataset.rule) { st.al.rules[t.dataset.rule] = t.checked; saveAl(); }
   });
   window.addEventListener('hashchange', route);
 
-  /* ---------------- drag and drop (touch + mouse via pointer events) ---------------- */
+  /* drag and drop for rotation panels (pointer events: touch + mouse) */
   let drag = null;
   function setOverride(name, q) {
-    const s = st.sectors.find(x => x.name === name);
-    if (!s) return;
+    const s = st.sectors.find(x => x.name === name); if (!s) return;
     if (q === s.auto) delete st.override[name]; else st.override[name] = q;
     jset(OVR, st.override); render();
   }
   document.addEventListener('pointerdown', e => {
-    const g = e.target.closest('.grip');
-    if (!g) return;
+    if (e.target.closest && e.target.closest('.cht-svg')) { xhair(e); return; }
+    const g = e.target.closest && e.target.closest('.grip'); if (!g) return;
     const card = g.closest('.rcard'), r = card.getBoundingClientRect();
     e.preventDefault();
-    const ghost = card.cloneNode(true);
-    ghost.classList.add('ghost');
-    ghost.style.cssText = `width:${r.width}px;left:${r.left}px;top:${r.top}px`;
-    document.body.appendChild(ghost);
-    card.classList.add('lifting');
+    const ghost = card.cloneNode(true); ghost.classList.add('ghost'); ghost.style.cssText = `width:${r.width}px;left:${r.left}px;top:${r.top}px`;
+    document.body.appendChild(ghost); card.classList.add('lifting');
     drag = { name: card.dataset.sector, ghost, dx: e.clientX - r.left, dy: e.clientY - r.top, over: null };
     try { g.setPointerCapture(e.pointerId); } catch (err) {}
   });
   document.addEventListener('pointermove', e => {
-    if (!drag) return;
-    drag.ghost.style.left = (e.clientX - drag.dx) + 'px';
-    drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const p = el && el.closest('.panel');
-    document.querySelectorAll('.panel.over').forEach(x => x.classList.remove('over'));
-    if (p) p.classList.add('over');
+    if (!drag) { if (e.target.closest && e.target.closest('.cht-svg') && (e.buttons || e.pointerType === 'mouse')) xhair(e); return; }
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    const el = document.elementFromPoint(e.clientX, e.clientY), p = el && el.closest('.panel');
+    $$('.panel.over').forEach(x => x.classList.remove('over')); if (p) p.classList.add('over');
     drag.over = p ? p.dataset.quad : null;
     if (e.clientY < 90) window.scrollBy(0, -14); else if (e.clientY > innerHeight - 110) window.scrollBy(0, 14);
   });
   function endDrag(commit) {
-    if (!drag) return;
-    const d = drag; drag = null;
-    d.ghost.remove();
-    document.querySelectorAll('.panel.over').forEach(x => x.classList.remove('over'));
+    if (!drag) return; const d = drag; drag = null; d.ghost.remove();
+    $$('.panel.over').forEach(x => x.classList.remove('over'));
     if (commit && d.over) setOverride(d.name, d.over); else render();
   }
   document.addEventListener('pointerup', () => endDrag(true));
   document.addEventListener('pointercancel', () => endDrag(false));
-  document.addEventListener('keydown', e => {            // keyboard alternative: Enter / Space cycles panels
-    const g = e.target.closest && e.target.closest('.grip');
-    if (!g || (e.key !== 'Enter' && e.key !== ' ')) return;
-    e.preventDefault();
-    const card = g.closest('.rcard'), cur = card.closest('.panel').dataset.quad;
-    const next = QUADS[(QUADS.findIndex(q => q[0] === cur) + 1) % 4][0];
-    setOverride(card.dataset.sector, next);
-  });
 
-  /* ---------------- boot ---------------- */
   route();
-  load(false);
+  load();
 })();
 
 </script>
