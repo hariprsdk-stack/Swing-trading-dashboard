@@ -326,6 +326,39 @@ select{color-scheme:dark}
   .alert{padding:11px 12px}
 }
 
+
+/* ================= value tab ================= */
+.vsvg{width:100%;height:auto;display:block}
+.vsvg .vg{stroke:var(--line);stroke-width:1}
+.vsvg .vdiv{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3}
+.vsvg .vt{font-size:9.5px;fill:var(--mut)}
+.vsvg .vq{font-size:9px;font-weight:700}
+.vsvg .vl{font-size:9.5px;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.vsvg .vl.sel{font-weight:700}
+.vsvg g[data-vsel]{cursor:pointer}
+.pesp{width:100%;height:auto;display:block;margin-top:4px}
+.expl{margin-top:4px}
+.expl summary{cursor:pointer;font-weight:600}
+.expl p{margin-top:10px;color:var(--mut);font-size:14px;max-width:70ch}
+.expl p b{color:var(--text)}
+.pill.up{color:var(--up)}.pill.mid{color:var(--mid)}.pill.down{color:var(--down)}
+@media (max-width:959px){
+  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:1 0 auto;min-width:44px;padding:6px 3px;font-size:10.5px}
+}
+
+/* ================= momentum tab ================= */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:959px){.g3{grid-template-columns:1fr}}
+.banner-lite{background:rgba(245,185,66,.12);border:1px solid var(--mid);color:var(--mid);border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:13.5px}
+.hold{margin-left:6px;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:99px;padding:2px 9px;font-size:11.5px;cursor:pointer}
+.hold.on{color:var(--up);border-color:var(--up)}
+.mform{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.mform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.mform input{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px}
+.mbtns{grid-column:1/-1;display:flex;gap:8px}
+
 </style>
 </head>
 <body>
@@ -339,8 +372,10 @@ select{color-scheme:dark}
     <a href="#/sectors" data-r="sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lf">Sector Strength</span><span class="ls">Sectors</span></a>
     <a href="#/rotation" data-r="rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span class="lf">Sector Rotation</span><span class="ls">Rotation</span></a>
     <a href="#/ideas" data-r="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lf">Stock Ideas</span><span class="ls">Ideas</span></a>
+    <a href="#/momentum" data-r="momentum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span class="lf">Momentum</span><span class="ls">Top 10</span></a>
     <a href="#/stocks" data-r="stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lf">Stocks</span><span class="ls">Stocks</span></a>
     <a href="#/etfs" data-r="etfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg><span class="lf">ETFs</span><span class="ls">ETFs</span></a>
+    <a href="#/value" data-r="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 7l3 7a3 3 0 0 1-6 0zM20 7l3 7a3 3 0 0 1-6 0zM12 4v16M8 20h8"/></svg><span class="lf">Value</span><span class="ls">Value</span></a>
     <a href="#/watchlist" data-r="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span class="lf">Watchlist</span><span class="ls">Watch</span></a>
   </nav>
   <div class="tools">
@@ -665,7 +700,16 @@ window.SSD = window.SSD || {};
     return fetchSeries(key);
   }
 
-  S.data = { loadAll, loadExtra, alignTo, demoSeries };
+  async function loadValuation() {            // written daily by the "Update valuation data" step; optional
+    try {
+      const r = await fetch('valuation.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.v === 1 && Array.isArray(j.items) && j.bench ? j : null;
+    } catch (e) { return null; }
+  }
+
+  S.data = { loadAll, loadExtra, alignTo, demoSeries, loadValuation };
 })(window.SSD);
 
 </script>
@@ -709,6 +753,7 @@ window.SSD = window.SSD || {};
     rotView: 'chart', rotSel: null, wsort: 'added',
     series: new Map(), D: [], meta: null, demo: false, updated: null, source: '', loading: false, loaded: false,
     sectors: [], stocks: new Map(), etfs: [], bm: null, br: null, secOf: new Map(), trailC: null,
+    val: null, valTried: false, valSel: null, valSort: 'combo',
     override: jget(OVR, {}), watch: loadWatch(), adding: false, cd: null, seen: new Set(),
     al: { items: al0.items || [], prev: al0.prev || null, rules: Object.assign(Object.fromEntries(RULES.map(r => [r[0], true])), al0.rules || {}) }
   };
@@ -1109,7 +1154,210 @@ window.SSD = window.SSD || {};
       <section class="section card"><h2>What to alert me about</h2><div class="rules">${RULES.map(([k, n]) => `<label class="rule"><input type="checkbox" data-rule="${k}" ${A.rules[k] ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></section>`;
   }
 
-  const VIEWS = { dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, stocks: viewStocks, etfs: viewETFs, watchlist: viewWatchlist, alerts: viewAlerts };
+
+  /* ----- momentum picks (Top 10 screen, same rules as the Google Sheet v3) ----- */
+  const MK = 'ssd.mom.v1', HK = 'ssd.hold.v1';
+  const MDEF = { capital: 200000, n: 10, w12: 0.5, maxDist: 20, minCr: 5, buffer: 25, maxW: 15, riskOff: 50, cap: 10000, risk: 1, stopX: 3, minStop: 6, maxExt: 8, tolBelow: 2 };
+  const MFIELDS = [['capital', 'Capital to deploy (₹)', 1000], ['n', 'Number of positions', 1], ['cap', 'Max price per share (₹, 0 = no cap)', 100], ['risk', 'Risk per trade (% of capital)', 0.1],
+    ['stopX', 'Stop distance (× avg daily range)', 0.5], ['minStop', 'Minimum stop (%)', 1], ['maxExt', 'Max % above 21 EMA to buy', 1], ['tolBelow', 'Tolerance % below 21 EMA', 1],
+    ['maxDist', 'Max distance below 52W high (%)', 1], ['minCr', 'Min avg daily traded value (₹ cr)', 1], ['buffer', 'Hold-buffer rank', 1], ['maxW', 'Max weight per stock (%)', 1], ['riskOff', 'Exposure when RISK OFF (%)', 5]];
+  st.mom = Object.assign({}, MDEF, jget(MK, {}));
+  st.hold = new Set(jget(HK, []));
+  const ema = (c, n) => { const k = 2 / (n + 1); let e = c.slice(0, n).reduce((s, v) => s + v, 0) / n; for (let i = n; i < c.length; i++) e = c[i] * k + e * (1 - k); return e; };
+  function momentum() {
+    const P = st.mom, bs = st.series.get(S.BENCH), rows = [];
+    let regime = 'CHECK DATA', bl = null, b2 = null;
+    if (bs && bs.c.length >= 200) { bl = bs.c[bs.c.length - 1]; b2 = bs.c.slice(-200).reduce((s, v) => s + v, 0) / 200; regime = bl > b2 ? 'RISK ON' : 'RISK OFF'; }
+    const expo = regime === 'RISK ON' ? 1 : P.riskOff / 100;
+    st.stocks.forEach(s => {
+      const c = s.ser.c, v = s.ser.v, n = c.length; if (n < 200) return;
+      const p = c[n - 1]; if (P.cap > 0 && p > P.cap) return;
+      const p1 = c[n - 22], p6 = c[Math.max(0, n - 127)], p12 = c[Math.max(0, n - 253)];
+      const mom = P.w12 * (p1 / p12 - 1) + (1 - P.w12) * (p1 / p6 - 1);
+      let ab = 0; for (let i = n - 63; i < n; i++) ab += Math.abs(c[i] / c[i - 1] - 1); ab /= 63;
+      const range = ab * 1.6;                                   // estimate of the average daily high-low range (we only hold closes)
+      const tv = v && v.length === n ? v.slice(-63).reduce((q, x) => q + x, 0) / 63 * p / 1e7 : null;
+      const e21 = ema(c, 21), dist = (p / s.m.hi52 - 1) * 100;
+      const pass = mom > 0 && p > s.m.sma200 && dist >= -P.maxDist && tv != null && tv >= P.minCr && range > 0;
+      rows.push({ s, p, mom, range, tv, e21, vsE: (p / e21 - 1) * 100, score: mom / (range * Math.sqrt(252)), pass, held: st.hold.has(s.key) });
+    });
+    const ok = rows.filter(r => r.pass).sort((a, b) => b.score - a.score);
+    ok.forEach((r, i) => { r.rank = i + 1; });
+    ok.forEach(r => { r.keep = r.held && r.rank <= P.buffer; });
+    const keeps = ok.filter(r => r.keep), fill = ok.filter(r => !r.keep).slice(0, Math.max(0, P.n - keeps.length));
+    const picks = [...keeps, ...fill].sort((a, b) => b.score - a.score);
+    const inv = picks.reduce((q, r) => q + 1 / r.range, 0);
+    picks.forEach((r, i) => {
+      r.order = i + 1; r.action = r.held ? 'HOLD' : 'BUY';
+      r.w = Math.min(P.maxW / 100, (1 / r.range) / inv);
+      r.amt = r.w * P.capital * expo;
+      r.stopPct = Math.max(P.minStop / 100, P.stopX * r.range);
+      r.stop = r.p * (1 - r.stopPct);
+      r.shares = Math.max(0, Math.min(Math.floor(r.amt / r.p), Math.floor(P.risk / 100 * P.capital / (r.p * r.stopPct))));
+      r.maxLoss = r.shares * r.p * r.stopPct;
+      r.timing = r.held ? 'HOLD' : r.vsE > P.maxExt ? 'WAIT: extended' : r.vsE < -P.tolBelow ? 'WAIT: below 21 EMA' : 'BUY ZONE';
+    });
+    const pickSet = new Set(picks.map(r => r.s.key));
+    const sells = rows.filter(r => r.held && !pickSet.has(r.s.key));
+    const ic = new Map(); picks.forEach(r => ic.set(r.s.ind, (ic.get(r.s.ind) || 0) + 1));
+    const crowded = [...ic].filter(([k, c]) => k && c > 2).map(([k, c]) => `${k} (${c})`);
+    const heldGone = [...st.hold].filter(k => !st.stocks.has(k));
+    return { regime, expo, bl, b2, rows, ok, picks, sells, crowded, next: ok.filter(r => !pickSet.has(r.s.key)).slice(0, 10), deployed: picks.reduce((q, r) => q + r.shares * r.p, 0), heldGone };
+  }
+  const tmCls = t => t === 'BUY ZONE' ? 'up' : t === 'HOLD' ? 'up' : 'mid';
+  function momRows(list, cols, full) {
+    const head = full ? ['#', 'Stock', 'Price', 'Action', 'Entry timing', 'vs 21 EMA', 'Score', 'Weight', 'Shares', 'Amount', 'Stop (price / %)', 'Max loss']
+      : ['#', 'Stock', 'Price', 'Score', 'vs 21 EMA', '6M'];
+    return thead(cols, head) + list.map((r, i) => trow(cols, cell('Rank', full ? r.order : r.rank, 'rank xs') +
+      nameCell('stock', r.s.key, r.s.name, r.s.ind || r.s.sym, star(r.s.key) + `<button class="hold ${r.held ? 'on' : ''}" data-hold="${esc(r.s.key)}" aria-pressed="${r.held}" title="Mark as a stock I hold">${r.held ? '✔ Held' : 'Mark held'}</button>`) + cell('Price', '₹' + n2(r.p)) +
+      (full ? cell('Action', `<span class="pill ${r.held ? 'mid' : 'up'}">${r.action}</span>`) + cell('Entry timing', `<span class="pill ${tmCls(r.timing)}">${r.timing}</span>`) +
+        cell('vs 21 EMA', `<span class="${cls(r.vsE)}">${pct(r.vsE)}</span>`) + cell('Score', r.score.toFixed(2)) + cell('Weight', (r.w * 100).toFixed(1) + '%') + cell('Shares', r.shares) +
+        cell('Amount', '₹' + Math.round(r.shares * r.p).toLocaleString('en-IN')) + cell('Stop', '₹' + n2(r.stop) + ` <small class="mut">(−${(r.stopPct * 100).toFixed(1)}%)</small>`) + cell('Max loss', '₹' + Math.round(r.maxLoss).toLocaleString('en-IN'))
+        : cell('Score', r.score.toFixed(2)) + cell('vs 21 EMA', `<span class="${cls(r.vsE)}">${pct(r.vsE)}</span>`) + cell('6M', `<span class="${cls(r.s.m.r3m)}">${pct(r.s.m.r3m)}</span>`)))).join('');
+  }
+  function viewMomentum() {
+    if (!st.stocks.size) return loadingView();
+    const M = momentum(), P = st.mom, rc = M.regime === 'RISK ON' ? 'up' : 'down';
+    const full = '34px minmax(170px,1.8fr) 86px 64px 128px 74px 60px 64px 62px 92px 128px 82px', small = '34px minmax(170px,1.8fr) 86px 64px 74px 64px';
+    const tiles = `<div class="grid g3" style="margin-bottom:12px">
+      <div class="card"><h3>Market regime</h3><div class="big ${rc}">${M.regime}</div><div class="kv"><span>Nifty 50 vs its 200-day avg</span><b>${M.bl ? n2(M.bl) + ' / ' + n2(M.b2) : '–'}</b></div><div class="kv"><span>Exposure used</span><b>${Math.round(M.expo * 100)}%</b></div></div>
+      <div class="card"><h3>Passed all filters</h3><div class="big">${M.ok.length} <small class="mut">of ${st.stocks.size}</small></div><div class="kv"><span>Picks shown</span><b>${M.picks.length}</b></div><div class="kv"><span>In buy zone now</span><b>${M.picks.filter(r => r.timing === 'BUY ZONE').length}</b></div></div>
+      <div class="card"><h3>Money plan</h3><div class="big">₹${Math.round(M.deployed).toLocaleString('en-IN')}</div><div class="kv"><span>Capital</span><b>₹${P.capital.toLocaleString('en-IN')}</b></div><div class="kv"><span>Risk if all stops hit</span><b>₹${Math.round(M.picks.reduce((q, r) => q + r.maxLoss, 0)).toLocaleString('en-IN')}</b></div></div></div>`;
+    const warn = (M.crowded.length ? `<div class="banner-lite">Sector check: more than 2 picks share an industry: ${esc(M.crowded.join(', '))}. Consider swapping the lowest-ranked one.</div>` : '') +
+      (M.regime !== 'RISK ON' ? `<div class="banner-lite">${M.regime === 'RISK OFF' ? 'RISK OFF: the Nifty 50 is below its 200-day average, so only ' + P.riskOff + '% of capital is used.' : 'Market data is missing, so RISK OFF is assumed.'}</div>` : '');
+    const sells = M.sells.length ? `<div class="card" style="margin-top:12px"><h3>Held but no longer a pick: consider selling</h3>${M.sells.map(r => `<div class="kv"><span>${esc(r.s.name)}</span><b>${r.pass ? 'rank ' + r.rank + ' (outside hold-buffer)' : 'failed a filter'}</b></div>`).join('')}</div>` : '';
+    const form = `<details class="card expl"><summary>Settings (saved in this browser)</summary><form id="momform" class="mform">${MFIELDS.map(([k, l, stp]) => `<label>${l}<input name="${k}" type="number" inputmode="decimal" step="${stp}" min="0" value="${P[k]}"></label>`).join('')}
+      <div class="mbtns"><button class="btn" type="submit">Save</button><button class="btn" type="button" data-momreset>Reset to defaults</button></div></form></details>`;
+    const how = `<details class="card expl"><summary>How the picks are chosen</summary>
+      <p><b>Score</b> = momentum ÷ volatility. Momentum is half the return from 12 months ago to 1 month ago plus half the return from 6 months ago to 1 month ago. The latest month is skipped on purpose, because very recent winners often give back gains.</p>
+      <p><b>Filters:</b> price above its 200-day average, within ${P.maxDist}% of its 52-week high, average daily traded value at least ₹${P.minCr} cr, positive momentum, price under ₹${P.cap.toLocaleString('en-IN')}.</p>
+      <p><b>Entry timing:</b> BUY ZONE = within ${P.maxExt}% above (or ${P.tolBelow}% below) its 21-day EMA. Further above = WAIT: extended, so wait for a pullback. Below = WAIT: below 21 EMA, so support is being tested.</p>
+      <p><b>Stop and size:</b> stop = ${P.stopX} × the average daily range (never tighter than ${P.minStop}%). Shares are capped so a hit stop loses at most ${P.risk}% of your capital. Weights are larger for calmer stocks.</p>
+      <p><b>Holdings:</b> tap “Mark held” on stocks you own. A held stock stays while it ranks inside ${P.buffer}, which cuts needless trading. Held stocks that fall out show under “consider selling”.</p>
+      <p><b>Limits:</b> we only have daily closes, so the daily range is estimated from the average daily move. The regime uses the Nifty 50. History is about one year. This is a rules-based screen, not a tested strategy, and not investment advice. Review monthly, not daily.</p></details>`;
+    return `<div class="row"><div><h1>Momentum Top ${P.n}</h1><p class="sub" style="margin:0">Nifty 500 stocks that pass the momentum screen, with entry timing, stop and share count. Tap a name for its chart.</p></div>${dlBtn('mom')}</div>
+      ${tiles}${warn}
+      <div class="list" id="momList">${M.picks.length ? momRows(M.picks, full, true) : '<div class="empty">No stock passes the filters right now.</div>'}</div>${sells}
+      ${M.next.length ? `<div class="row section"><h2>Next in line</h2></div><div class="list">${momRows(M.next, small, false)}</div>` : ''}
+      ${form}${how}`;
+  }
+
+  /* ----- value: P/E percentile vs earnings growth ----- */
+  const VALMAP = { 'Bank': 'Nifty Bank Index', 'PSU Bank': 'Nifty PSU Bank Index', 'Private Bank': 'Nifty Private Bank Index', 'Fin Services': 'Nifty Financial Services Index',
+    'IT': 'Nifty IT Index', 'Pharma': 'Nifty Pharma Index', 'Healthcare': 'Nifty Healthcare Index', 'Auto': 'Nifty Auto Index', 'FMCG': 'Nifty FMCG Index',
+    'Metal': 'Nifty Metal Index', 'Oil & Gas': 'Nifty Oil and Gas Index', 'Realty': 'Nifty Realty Index', 'Media': 'Nifty Media Index', 'Cons. Durables': 'Nifty Consumer Durables Index' };
+  const ZN = { CS: ['Cheap, earnings strong', 'up'], CL: ['Cheap, earnings lagging', 'mid'], XS: ['Expensive, earnings strong', 'mid'], XL: ['Expensive, earnings lagging', 'down'] };
+  const ZMEAN = {
+    CS: 'Profits are growing faster than the Nifty 500 and the price paid is below the middle of its own history. This is the mix value investors look for. Check the trend before acting.',
+    CL: 'The price is low relative to its history, but profits are growing slower than the market. Cheap can stay cheap if earnings do not recover.',
+    XS: 'The price is high relative to its history, but profits are growing fast. The market is paying up for growth, so a slowdown would hurt.',
+    XL: 'The price is high relative to its history while profits lag the market. This is the riskiest mix if earnings do not catch up.' };
+  function valData() {
+    const v = st.val; if (!v || !v.items || !v.items.length) return null;
+    const b = v.bench.eg;
+    return v.items.filter(i => i.eg != null).map(i => {
+      const exp = i.pct >= 50, strong = i.eg >= b, sec = VALMAP[i.n] && st.sectors.find(s => s.name === VALMAP[i.n]) || null;
+      const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+      const combo = (100 - i.pct) / 100 * 50 + clamp(i.eg - b + 20, 0, 40) / 40 * 50;
+      return Object.assign({}, i, { exp, strong, zone: exp ? (strong ? 'XS' : 'XL') : (strong ? 'CS' : 'CL'), sec, combo });
+    });
+  }
+  function valSVG(items, b) {
+    const W = 360, H = 390, L = 32, R = 12, T = 10, B = 34, XMIN = -15, XMAX = 45;
+    const cl = x => Math.max(XMIN, Math.min(XMAX, x));
+    const X = x => L + (cl(x) - XMIN) / (XMAX - XMIN) * (W - L - R), Y = p => T + (1 - p / 100) * (H - T - B);
+    const xb = X(b), yb = Y(50), col = { CS: 'var(--up)', CL: 'var(--mut)', XS: 'var(--mid)', XL: 'var(--down)' };
+    let g = `<rect x="${L}" y="${T}" width="${(xb - L).toFixed(1)}" height="${(yb - T).toFixed(1)}" fill="var(--down)" opacity=".1"/>
+      <rect x="${xb.toFixed(1)}" y="${yb.toFixed(1)}" width="${(W - R - xb).toFixed(1)}" height="${(H - B - yb).toFixed(1)}" fill="var(--up)" opacity=".1"/>`;
+    [0, 25, 50, 75, 100].forEach(p => { g += `<line x1="${L}" x2="${W - R}" y1="${Y(p).toFixed(1)}" y2="${Y(p).toFixed(1)}" class="vg"/><text x="${L - 5}" y="${(Y(p) + 3).toFixed(1)}" text-anchor="end" class="vt">${p}</text>`; });
+    [-10, 0, 10, 20, 30, 40].forEach(x => { g += `<text x="${X(x).toFixed(1)}" y="${H - B + 14}" text-anchor="middle" class="vt">${x}%</text>`; });
+    g += `<line x1="${xb.toFixed(1)}" x2="${xb.toFixed(1)}" y1="${T}" y2="${H - B}" class="vdiv"/>
+      <text x="${(xb + 4).toFixed(1)}" y="${H - B - 4}" class="vt">Nifty 500 ${b.toFixed(0)}%</text>
+      <text x="${W / 2}" y="${H - 4}" text-anchor="middle" class="vt">Earnings growth, last 12 months</text>
+      <text x="${L + 4}" y="${T + 11}" class="vq" fill="var(--down)">Expensive, earnings lagging</text>
+      <text x="${W - R - 4}" y="${T + 11}" text-anchor="end" class="vq" fill="var(--mid)">Expensive, earnings strong</text>
+      <text x="${L + 4}" y="${H - B - 4}" class="vq" fill="var(--mut)" ${xb - L > 150 ? '' : 'display="none"'}>Cheap, lagging</text>
+      <text x="${W - R - 4}" y="${H - B - 4}" text-anchor="end" class="vq" fill="var(--up)" ${W - R - xb > 190 ? '' : 'display="none"'}>Cheap, earnings strong</text>`;
+    const placed = [], boxes = [];
+    items.forEach(i => { const x = X(i.eg), y = Y(i.pct); boxes.push([x - 6, y - 6, x + 6, y + 6]); });
+    const hit = (a, c) => !(a[2] < c[0] || a[0] > c[2] || a[3] < c[1] || a[1] > c[3]);
+    const order = [...items].sort((p, q) => (q.n === st.valSel) - (p.n === st.valSel) || Math.abs(q.pct - 50) - Math.abs(p.pct - 50));
+    const labels = new Map();
+    order.forEach(i => {
+      const x = X(i.eg), y = Y(i.pct), txt = i.eg > XMAX ? `${i.n} ${i.eg.toFixed(0)}%▸` : i.n, w = txt.length * 5.1 + 2;
+      const cands = [[x + 8, 'start', y - 8, y + 4], [x - 8, 'end', y - 8, y + 4], [x, 'middle', y - 19, y - 7], [x, 'middle', y + 8, y + 20], [x + 8, 'start', y - 19, y - 7], [x - 8, 'end', y + 8, y + 20]];
+      for (const [tx, an, y0, y1] of cands) {
+        const x0 = an === 'start' ? tx : an === 'end' ? tx - w : tx - w / 2, bx = [x0, y0, x0 + w, y1];
+        if (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 || bx[3] > H - B) continue;
+        if (placed.some(p => hit(bx, p)) || boxes.some((p, k) => items[k] !== i && hit(bx, p))) continue;
+        placed.push(bx); labels.set(i.n, { x: tx, y: (y0 + y1) / 2 + 3.5, a: an, t: txt }); break;
+      }
+    });
+    items.forEach(i => {
+      const x = X(i.eg), y = Y(i.pct), sel = i.n === st.valSel, lb = labels.get(i.n);
+      g += `<g data-vsel="${esc(i.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sel ? 7 : 5}" fill="${col[i.zone]}" stroke="${sel ? 'var(--text)' : 'var(--bg)'}" stroke-width="${sel ? 2 : 1}"/>
+        ${lb ? `<text x="${lb.x.toFixed(1)}" y="${lb.y.toFixed(1)}" text-anchor="${lb.a}" class="vl ${sel ? 'sel' : ''}">${esc(lb.t)}</text>` : ''}</g>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" class="vsvg" role="img" aria-label="P/E percentile against earnings growth by index">${g}</svg>`;
+  }
+  function peSpark(i) {
+    const h = i.h, W = 300, H = 70, mn = Math.min(...h, i.med), mx = Math.max(...h, i.med), P = 4;
+    const X = k => P + k / (h.length - 1) * (W - 2 * P), Y = v => P + (1 - (v - mn) / (mx - mn || 1)) * (H - 2 * P);
+    const pts = h.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}" class="pesp" aria-hidden="true"><line x1="${P}" x2="${W - P}" y1="${Y(i.med).toFixed(1)}" y2="${Y(i.med).toFixed(1)}" stroke="var(--mut)" stroke-dasharray="3 3"/>
+      <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${X(h.length - 1)}" cy="${Y(i.pe).toFixed(1)}" r="3.5" fill="var(--text)"/></svg>`;
+  }
+  const EXPLAIN = `<details class="card expl"><summary>What is this page? (plain English)</summary>
+    <p><b>P/E</b> is the price you pay for each ₹1 of yearly profit. A P/E of 20 means ₹20 for ₹1 of profit.</p>
+    <p><b>P/E percentile</b> tells you whether today's P/E is high or low for that index compared with its own history since April 2022. 0 means the cheapest it has been, 100 means the most expensive. It does not compare indices with each other.</p>
+    <p><b>Earnings growth</b> is how much the index's profit per unit rose over the last 12 months (index level divided by P/E, then compared with a year ago).</p>
+    <p><b>The four zones.</b> Cheap with strong earnings (bottom right, green) is the combination value investors look for. Expensive with weak earnings (top left, red) is where you pay a lot for profits that are not growing. "Strong" means growing faster than the Nifty 500, shown by the vertical line.</p>
+    <p><b>Limits.</b> History is only about 4.7 years, so "cheap" means cheap against that period, not against the long run. Cyclical sectors such as Metal can show huge earnings jumps from a low base. A cheap sector can stay cheap. Treat this as one input next to trend and strength, not a buy signal.</p></details>`;
+  function valRows(items, b) {
+    const k = st.valSort;
+    const key = { combo: x => x.combo, pct: x => -x.pct, eg: x => x.eg, str: x => x.sec ? x.sec.score : -1 }[k];
+    const l = [...items].sort((p, q) => key(q) - key(p));
+    const cols = 'minmax(130px,1.4fr) 62px 86px 92px minmax(150px,1.5fr) 150px';
+    return thead(cols, ['Index', 'P/E', 'P/E percentile', 'Earnings growth', 'Zone', 'Our trend check']) + l.map(i => trow(cols,
+      `<div class="c first"><button class="nm" data-vsel="${esc(i.n)}"><b>${esc(i.n)}</b><small>${i.g}</small></button></div>` + cell('P/E', i.pe.toFixed(1) + '×') +
+      cell('P/E percentile', `<span class="${i.pct < 35 ? 'up' : i.pct >= 75 ? 'down' : ''}">${Math.round(i.pct)}</span>`) +
+      cell('Earnings growth', `<span class="${cls(i.eg - b)}">${(i.eg > 0 ? '+' : '') + i.eg.toFixed(1)}%</span>`) +
+      cell('Zone', `<span class="pill ${ZN[i.zone][1]}">${ZN[i.zone][0]}</span>`) +
+      cell('Our trend check', i.sec ? `<span class="${i.sec.tone}"><b>${i.sec.score}</b></span> <span class="mut">${quadOf(i.sec)}</span>` : '<span class="mut">n/a</span>'))).join('');
+  }
+  function viewValue() {
+    const items = valData();
+    if (!items) {
+      return `<h1>Value</h1><p class="sub">Which sectors are cheap, and are their profits growing?</p>${EXPLAIN}
+        <div class="empty">${st.valTried ? 'Valuation data is not available yet. It is created by the “Update valuation data” step on GitHub (Actions tab). Run it once, wait a minute, then refresh.' : 'Loading valuation data…'}</div>`;
+    }
+    const b = st.val.bench.eg;
+    if (!st.valSel || !items.some(i => i.n === st.valSel)) st.valSel = (items.find(i => i.zone === 'CS') || items[0]).n;
+    const s = items.find(i => i.n === st.valSel);
+    const sh = [...items.filter(i => i.zone === 'CS' && i.sec && (i.sec.score >= 60 || ['Leading', 'Improving'].includes(quadOf(i.sec))))].sort((p, q) => q.combo - p.combo);
+    const shHtml = `<div class="card"><h3>Cheap, earnings strong, and trend agrees</h3>${sh.length
+      ? `<div class="chips" style="margin-top:8px">${sh.map(i => `<button class="chip2 on" data-vsel="${esc(i.n)}">${esc(i.n)} · ${i.sec.score}</button>`).join('')}</div><p class="mut" style="font-size:12.5px;margin-top:8px">Cheap and growing profits, with Strength Score 60+ or Leading/Improving. A shortlist to chart-check, not a buy list.</p>`
+      : '<p class="mut" style="margin-top:8px">No index meets all three tests right now.</p>'}</div>`;
+    const mini = s.h && s.h.length > 10 ? peSpark(s) : '';
+    const secLine = s.sec ? `<div class="kv"><span>Strength Score (this app)</span><b class="${s.sec.tone}">${s.sec.score} · ${s.sec.label}</b></div><div class="kv"><span>Rotation</span><b>${quadOf(s.sec)}</b></div>` : '';
+    const detail = `<div class="card"><h3>Selected</h3><div class="big">${esc(s.n)}</div><span class="pill ${ZN[s.zone][1]}">${ZN[s.zone][0]}</span>
+      <div class="kv" style="margin-top:10px"><span>P/E now</span><b>${s.pe.toFixed(1)}×</b></div>
+      <div class="kv"><span>P/E percentile</span><b>${Math.round(s.pct)} of 100</b></div>
+      <div class="kv"><span>Range since ${fdate(Math.floor(Date.parse(s.h0) / DAY), { month: 'short', year: 'numeric', timeZone: 'UTC' })}</span><b>${s.lo.toFixed(1)} to ${s.hi.toFixed(1)} (median ${s.med.toFixed(1)})</b></div>
+      <div class="kv"><span>Earnings growth, 12 months</span><b class="${cls(s.eg - b)}">${(s.eg > 0 ? '+' : '') + s.eg.toFixed(1)}%</b></div>
+      <div class="kv"><span>Versus Nifty 500</span><b class="${cls(s.eg - b)}">${pp(s.eg - b)}</b></div>${secLine}
+      ${mini ? `<h3 style="margin-top:12px">P/E history (dashed = median)</h3>${mini}` : ''}
+      <p class="mut" style="font-size:13px;margin-top:10px">${ZMEAN[s.zone]}</p></div>`;
+    return `<div class="row"><div><h1>Value</h1><p class="sub" style="margin:0">P/E against profit growth for ${items.length} indices. Tap a dot for details.</p></div></div>${EXPLAIN}
+      <div class="grid g2rot" style="margin-top:12px"><div class="card rotbox val">${valSVG(items, b)}<p class="mut" style="font-size:12.5px;margin-top:6px">Source: NSE Indices daily P/E, to ${st.val.asof}. Vertical line = Nifty 500 earnings growth.</p></div>
+        <div style="display:flex;flex-direction:column;gap:12px">${detail}${shHtml}</div></div>
+      <div class="row section"><h2>All indices</h2><div class="ctrl"><select id="vsort" aria-label="Sort by">${[['combo', 'Best mix: cheap and growing'], ['pct', 'Cheapest first'], ['eg', 'Fastest earnings'], ['str', 'Strongest trend']].map(([v, n]) => `<option value="${v}" ${st.valSort === v ? 'selected' : ''}>Sort: ${n}</option>`).join('')}</select></div></div>
+      <div class="list">${valRows(items, b)}</div>
+      <p class="mut" style="font-size:12.5px;margin-top:10px">Earnings growth here is index level ÷ P/E over 12 months, an approximation of profit change. It is not adjusted for index rebalancing. Not investment advice.</p>`;
+  }
+
+  const VIEWS = { momentum: viewMomentum, value: viewValue, dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, stocks: viewStocks, etfs: viewETFs, watchlist: viewWatchlist, alerts: viewAlerts };
 
   /* ---------------- chart modal ---------------- */
   function drawChart(ser, days) {
@@ -1215,6 +1463,7 @@ window.SSD = window.SSD || {};
       compute();
       for (const w of st.watch) if (!st.series.has(w.k) && !st.demo) { const r = await S.data.loadExtra(w.k); if (r) { const a = S.data.alignTo(r, st.D); if (a) st.series.set(w.k, a); } }
       genAlerts();
+      S.data.loadValuation().then(v => { st.val = v; st.valTried = true; if (st.route === 'value') render(); });
     } catch (e) { console.error(e); toast('Something went wrong while loading data.'); }
     st.loading = false; $('#refresh').classList.remove('spin'); bar.hidden = true;
     if (st.route === 'alerts') { st.seen = new Set(st.al.items.filter(i => !i.read).map(i => i.id)); st.al.items.forEach(i => { i.read = true; }); saveAl(); }
@@ -1245,6 +1494,7 @@ window.SSD = window.SSD || {};
     if (which === 'sectors') csvOut(`sectors-${d}.csv`, [['Rank', 'Sector', 'Score', 'Class', 'RSI', '1M %', '3M %', 'RS vs Nifty 3M pp', 'Trend', 'Rotation']].concat(st.sectors.map(s => [s.rank, s.short, s.score, s.label, r1(s.m.rsi), r1(s.m.r1m), r1(s.m.r3m), r1(s.m.rel3m), s.m.trend, quadOf(s)])));
     if (which === 'stocks') csvOut(`stocks-${d}.csv`, [['Rank', 'Symbol', 'Name', 'Industry', 'Price', '1D %', 'RSI', '1M %', '3M %', 'Score', 'Trend', 'From 52W high %', 'Volume x']].concat(stockList().map((s, i) => [i + 1, s.sym, s.name, s.ind, r1(s.m.last), r1(s.m.r1d), r1(s.m.rsi), r1(s.m.r1m), r1(s.m.r3m), s.score, s.m.trend, r1(s.m.distHi), r1(s.m.volRatio)])));
     if (which === 'etfs') csvOut(`etfs-${d}.csv`, [['Symbol', 'Name', 'Category', 'Price', '1D %', 'RSI', '1M %', '3M %', 'Score', 'Trend']].concat([...st.etfs].sort((a, b) => b.score - a.score).map(e => [e.sym, e.name, e.cat, r1(e.m.last), r1(e.m.r1d), r1(e.m.rsi), r1(e.m.r1m), r1(e.m.r3m), e.score, e.m.trend])));
+    if (which === 'mom') { const M = momentum(); csvOut(`momentum-${d}.csv`, [['Order', 'Symbol', 'Name', 'Industry', 'Action', 'Entry timing', 'Price', 'vs 21 EMA %', 'Score', 'Weight %', 'Shares', 'Amount', 'Stop price', 'Stop %', 'Max loss']].concat(M.picks.map(r => [r.order, r.s.sym, r.s.name, r.s.ind, r.action, r.timing, r1(r.p), r1(r.vsE), r1(r.score), r1(r.w * 100), r.shares, Math.round(r.shares * r.p), r1(r.stop), r1(r.stopPct * 100), Math.round(r.maxLoss)]))); }
     if (which === 'watch') csvOut(`watchlist-${d}.csv`, [['Symbol', 'Price', 'RSI', 'Score', 'Trend', 'Target', 'Stop', 'Note']].concat(st.watch.map(w => { const x = info(w.k); return [w.k.replace(/\.NS$/, ''), x && r1(x.m.last), x && r1(x.m.rsi), x && x.score, x && x.m.trend, w.target, w.stop, w.note]; })));
   }
 
@@ -1272,6 +1522,9 @@ window.SSD = window.SSD || {};
     if ((el = up('[data-tf]'))) { st.tf = el.dataset.tf; render(); return; }
     if ((el = up('[data-chip]'))) { const [g, v] = el.dataset.chip.split('|'); if (g === 'idea') st.ideaF = v; if (g === 'ecat') st.ecat = v; render(); return; }
     if ((el = up('[data-rot]'))) { st.rotView = el.dataset.rot; render(); return; }
+    if ((el = up('[data-hold]'))) { e.stopPropagation(); const k = el.dataset.hold; st.hold.has(k) ? st.hold.delete(k) : st.hold.add(k); jset(HK, [...st.hold]); render(); return; }
+    if (up('[data-momreset]')) { st.mom = Object.assign({}, MDEF); jset(MK, {}); render(); toast('Settings reset'); return; }
+    if ((el = up('[data-vsel]'))) { st.valSel = el.dataset.vsel; render(); return; }
     if ((el = up('[data-sel]'))) { st.rotSel = el.dataset.sel; render(); return; }
     if (up('[data-more]')) { st.spage++; $('#stockList').innerHTML = stockRows(); return; }
     if ((el = up('[data-csv]'))) { exportCsv(el.dataset.csv); return; }
@@ -1293,6 +1546,11 @@ window.SSD = window.SSD || {};
   });
   document.addEventListener('submit', e => {
     const f = e.target;
+    if (f.id === 'momform') {
+      e.preventDefault(); const d = new FormData(f);
+      MFIELDS.forEach(([k]) => { const n = parseFloat(d.get(k)); if (isFinite(n) && n >= 0) st.mom[k] = n; });
+      st.mom.n = Math.max(1, Math.round(st.mom.n)); st.mom.capital = Math.max(1000, st.mom.capital); jset(MK, st.mom); render(); toast('Saved');
+    }
     if (f.id === 'wform') { e.preventDefault(); const i = $('#wsym'), v = i.value; i.value = ''; addWatch(v); }
     if (f.id === 'eform') {
       e.preventDefault(); const w = st.watch.find(v => v.k === f.dataset.key), d = new FormData(f), num = s => { const n = parseFloat(String(s).replace(/,/g, '')); return isFinite(n) && n > 0 ? n : null; };
@@ -1312,6 +1570,7 @@ window.SSD = window.SSD || {};
     if (id === 'ssort') { st.ssort = t.value; st.spage = 1; $('#stockList').innerHTML = stockRows(); }
     if (id === 'esort') { st.esort = t.value; $('#etfList').innerHTML = etfRows(); }
     if (id === 'wsort') { st.wsort = t.value; $('#wlist').innerHTML = watchRows(); }
+    if (id === 'vsort') { st.valSort = t.value; render(); }
     if (id === 'rotpick') { st.rotSel = t.value; render(); }
     if (t.dataset && t.dataset.rule) { st.al.rules[t.dataset.rule] = t.checked; saveAl(); }
   });
