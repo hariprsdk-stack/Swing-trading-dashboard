@@ -16,9 +16,15 @@ jobs:
           python-version: '3.12'
       - name: Fetch data
         run: python fetch_data.py
-      - name: Save data.json
+      - name: Update valuation data
+        continue-on-error: true
+        run: python fetch_valuation.py
+      - name: Update monthly candles
+        continue-on-error: true
+        run: python fetch_monthly.py
+      - name: Save data files
         run: |
-          git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data.json
+          git config user.name "github-actions"
+          git add data.json valuation.json monthly.json 2>/dev/null || git add data.json
           git diff --cached --quiet || (git commit -m "Update market data" && git push) 
