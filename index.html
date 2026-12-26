@@ -372,6 +372,7 @@ select{color-scheme:dark}
     <a href="#/sectors" data-r="sectors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lf">Sector Strength</span><span class="ls">Sectors</span></a>
     <a href="#/rotation" data-r="rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span class="lf">Sector Rotation</span><span class="ls">Rotation</span></a>
     <a href="#/ideas" data-r="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="lf">Stock Ideas</span><span class="ls">Ideas</span></a>
+    <a href="#/ha" data-r="ha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M4 9h6v7H4zM14 7h6v7h-6z"/></svg><span class="lf">HA Monthly</span><span class="ls">HA</span></a>
     <a href="#/momentum" data-r="momentum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span class="lf">Momentum</span><span class="ls">Top 10</span></a>
     <a href="#/stocks" data-r="stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lf">Stocks</span><span class="ls">Stocks</span></a>
     <a href="#/etfs" data-r="etfs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg><span class="lf">ETFs</span><span class="ls">ETFs</span></a>
@@ -709,7 +710,16 @@ window.SSD = window.SSD || {};
     } catch (e) { return null; }
   }
 
-  S.data = { loadAll, loadExtra, alignTo, demoSeries, loadValuation };
+  async function loadMonthly() {              // exact monthly candles written by fetch_monthly.py; optional
+    try {
+      const r = await fetch('monthly.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.v === 1 && j.m ? j : null;
+    } catch (e) { return null; }
+  }
+
+  S.data = { loadAll, loadExtra, alignTo, demoSeries, loadValuation, loadMonthly };
 })(window.SSD);
 
 </script>
@@ -1155,6 +1165,110 @@ window.SSD = window.SSD || {};
   }
 
 
+  /* ----- HA Monthly: Heikin-Ashi monthly screener + own checks + trade tracker ----- */
+  const HAK = 'ssd.ha.v1', TRK = 'ssd.trades.v1';
+  const HDEF = { capital: 300000, base: 56670, slots: 12, tgt1: 3, tgt2: 5, near: 2, below: 1, streak: 3, pmin: 150, pmax: 2000, hmax: 10000 };
+  const HFIELDS = [['capital', 'Total capital (₹)', 10000], ['base', 'Profit booked before using this tab (₹)', 100], ['slots', 'Portfolio size (stocks)', 1], ['tgt1', 'Sell zone starts at (% gain)', 0.5], ['tgt2', 'Full target (% gain)', 0.5],
+    ['near', 'Buy zone: up to this % above 21 EMA', 0.5], ['below', 'Allow up to this % below 21 EMA', 0.5], ['streak', 'Months of higher highs needed', 1],
+    ['pmin', 'Daily close above (₹)', 10], ['pmax', 'Daily close below (₹)', 50], ['hmax', 'Monthly HA-High below (₹)', 500]];
+  st.ha = Object.assign({}, HDEF, jget(HAK, {}));
+  st.trades = Object.assign({ open: [], closed: [] }, jget(TRK, {}));
+  st.mon = null; st.monTried = false;
+  const saveTr = () => jset(TRK, st.trades);
+  function monthlyOf(s) {                    // exact candles if monthly.json is loaded, else built from daily closes
+    const ex = st.mon && st.mon.m[s.sym];
+    if (ex && ex.length >= 6) return { c: ex.map(r => r.slice(1)), exact: true };
+    const g = new Map();
+    s.ser.t.forEach((d, i) => { const dt = new Date(d * DAY), k = dt.getUTCFullYear() * 100 + dt.getUTCMonth(), x = s.ser.c[i]; const o = g.get(k); if (!o) g.set(k, [x, x, x, x]); else { o[1] = Math.max(o[1], x); o[2] = Math.min(o[2], x); o[3] = x; } });
+    return { c: [...g.entries()].sort((p, q) => p[0] - q[0]).map(e => e[1]), exact: false };
+  }
+  function haCandles(c) {                    // c = [[o,h,l,c],...] oldest first
+    const out = [];
+    c.forEach(([o, h, l, cl], i) => {
+      const hc = (o + h + l + cl) / 4, ho = i === 0 ? (o + cl) / 2 : (out[i - 1].o + out[i - 1].c) / 2;
+      out.push({ o: ho, c: hc, h: Math.max(h, ho, hc), l: Math.min(l, ho, hc) });
+    });
+    return out;
+  }
+  function haScan() {
+    const P = st.ha, rows = [], cnt = [0, 0, 0, 0, 0, 0], N = { all: 0 };
+    let exactN = 0;
+    st.stocks.forEach(s => {
+      const mo = monthlyOf(s); if (mo.c.length < 6) return;
+      N.all++; if (mo.exact) exactN++;
+      const ha = haCandles(mo.c), n = ha.length, cur = ha[n - 1], prv = ha[n - 2], px = s.m.last;
+      const f = [prv.c > prv.o, cur.o <= cur.l * 1.0001, cur.h > prv.h, cur.h < P.hmax, px < P.pmax, px > P.pmin];
+      f.forEach((v, i) => { if (v) cnt[i]++; });
+      if (!f.every(Boolean)) return;
+      let streak = 0; for (let i = n - 1; i >= 1 && ha[i].h > ha[i - 1].h; i--) streak++;
+      const c = s.ser.c, e21 = ema(c, 21), e34 = ema(c, 34), vs21 = (px / e21 - 1) * 100, vs34 = (px / e34 - 1) * 100;
+      const bull = e21 > e34 && px >= e21 * (1 - P.below / 100) && px > e34, okS = streak >= P.streak;
+      let status, rk;
+      if (!okS) { status = `Only ${streak} month${streak === 1 ? '' : 's'} of higher highs`; rk = 3; }
+      else if (!bull) { status = 'Daily not bullish (below 21/34 EMA)'; rk = 3; }
+      else if (vs21 <= P.near) { status = 'BUY ZONE'; rk = 0; }
+      else { status = `WAIT: ${vs21.toFixed(1)}% above 21 EMA`; rk = 1; }
+      rows.push({ s, px, streak, vs21, vs34, status, rk, e21, ok: rk < 2 });
+    });
+    rows.sort((a, b) => a.rk - b.rk || (a.rk === 0 ? Math.abs(a.vs21) - Math.abs(b.vs21) : a.rk === 1 ? a.vs21 - b.vs21 : b.streak - a.streak));
+    return { rows, cnt, N: N.all, exactN };
+  }
+  const rs = v => (v < 0 ? '−' : '') + '₹' + Math.abs(Math.round(v)).toLocaleString('en-IN');
+  function tradeRows() {
+    const P = st.ha;
+    if (!st.trades.open.length) return `<div class="empty">No open trades yet. Add one below when you buy.</div>`;
+    const cols = 'minmax(150px,1.6fr) 84px 84px 60px 84px 96px 150px 120px';
+    return thead(cols, ['Stock', 'Buy price', 'Now', 'Qty', 'P/L ₹', 'P/L %', 'Status', '']) + st.trades.open.map((t, i) => {
+      const x = st.stocks.get(t.k), now = x ? x.m.last : null, pl = now != null ? now / t.buy - 1 : null, days = Math.max(0, Math.round((Date.now() - t.t) / 864e5));
+      let stt = '–', sc = 'mid';
+      if (pl != null) { const q = pl * 100; if (q >= P.tgt2) { stt = 'TARGET HIT: book profit'; sc = 'up'; } else if (q >= P.tgt1) { stt = 'SELL ZONE'; sc = 'up'; } else if (q >= 0) { stt = 'In profit, wait'; sc = 'mid'; } else { stt = `Waiting (${days}d)`; sc = 'down'; } }
+      return trow(cols, nameCell('stock', t.k, x ? x.name : t.k.replace(/\.NS$/, ''), t.k.replace(/\.NS$/, '')) + cell('Buy price', '₹' + n2(t.buy)) + cell('Now', now != null ? '₹' + n2(now) : '–') + cell('Qty', t.qty) +
+        cell('P/L ₹', pl != null ? `<span class="${cls(pl)}">${rs((now - t.buy) * t.qty)}</span>` : '–') + cell('P/L %', pl != null ? `<span class="${cls(pl)}">${pct(pl * 100)}</span>` : '–') +
+        cell('Status', `<span class="pill ${sc}">${stt}</span>`) + `<div class="c"><button class="btn" data-tsell="${i}">Sell</button> <button class="hold" data-tdel="${i}" title="Remove without recording a sale">✕</button></div>`);
+    }).join('');
+  }
+  function viewHA() {
+    if (!st.stocks.size) return loadingView();
+    const P = st.ha, R = haScan(), T = st.trades;
+    const buy = R.rows.filter(r => r.rk === 0), wait = R.rows.filter(r => r.rk === 1), other = R.rows.filter(r => r.rk > 1);
+    const realised = T.closed.reduce((q, c) => q + (c.sell - c.buy) * c.qty, 0), total = realised + P.base;
+    const invested = T.open.reduce((q, t) => q + t.buy * t.qty, 0), unreal = T.open.reduce((q, t) => { const x = st.stocks.get(t.k); return q + (x ? (x.m.last - t.buy) * t.qty : 0); }, 0);
+    const wins = T.closed.filter(c => c.sell > c.buy).length;
+    const cols = '34px minmax(170px,1.8fr) 84px 64px 72px 72px 150px 120px', big = '34px minmax(170px,1.8fr) 84px 64px 72px 72px 150px 120px';
+    const rowsHtml = (list, withT) => thead(cols, ['#', 'Stock', 'Price', 'Months ↑', 'vs 21 EMA', 'vs 34 EMA', 'Status', withT ? 'Targets' : '']) + list.map((r, i) => trow(big,
+      cell('Rank', i + 1, 'rank xs') + nameCell('stock', r.s.key, r.s.name, r.s.ind || r.s.sym, star(r.s.key)) + cell('Price', '₹' + n2(r.px)) + cell('Months ↑', r.streak) +
+      cell('vs 21 EMA', `<span class="${cls(r.vs21)}">${pct(r.vs21)}</span>`) + cell('vs 34 EMA', `<span class="${cls(r.vs34)}">${pct(r.vs34)}</span>`) +
+      cell('Status', `<span class="pill ${r.rk === 0 ? 'up' : r.rk === 1 ? 'mid' : 'down'}">${esc(r.status)}</span>`) +
+      cell('Targets', withT ? `₹${n2(r.px * (1 + P.tgt1 / 100))} · ₹${n2(r.px * (1 + P.tgt2 / 100))}` : '')) ).join('');
+    const tiles = `<div class="grid g3" style="margin-bottom:12px">
+      <div class="card"><h3>Screener list</h3><div class="big">${R.rows.length}</div><div class="kv"><span>Pass your 3 checks</span><b>${buy.length + wait.length}</b></div><div class="kv"><span>In buy zone now</span><b class="up">${buy.length}</b></div></div>
+      <div class="card"><h3>Portfolio</h3><div class="big">${T.open.length} <small class="mut">of ${P.slots} stocks</small></div><div class="kv"><span>Invested</span><b>${rs(invested)}</b></div><div class="kv"><span>Open profit / loss</span><b class="${cls(unreal)}">${rs(unreal)}</b></div></div>
+      <div class="card"><h3>Profit booked</h3><div class="big ${cls(total)}">${rs(total)}</div><div class="kv"><span>Return on capital</span><b>${(total / P.capital * 100).toFixed(1)}%</b></div><div class="kv"><span>Sales logged here</span><b>${T.closed.length}${T.closed.length ? ` (${wins} wins)` : ''}</b></div></div></div>`;
+    const approx = R.exactN < R.N ? `<div class="banner-lite">${R.exactN ? `Exact monthly candles for ${R.exactN} of ${R.N} stocks; the rest use daily closes.` : 'Monthly candles are built from daily closes, so highs and lows are approximate and results can differ slightly from Chartink. Upload fetch_monthly.py and run the data update for exact candles.'}</div>` : '';
+    const under = T.open.filter(t => { const x = st.stocks.get(t.k); return x && x.m.last < t.buy; });
+    const deep = under.map(t => ({ t, d: (st.stocks.get(t.k).m.last / t.buy - 1) * 100 })).sort((a, b) => a.d - b.d)[0];
+    const note = under.length ? `<p class="mut" style="font-size:13px;margin:8px 0 0">${under.length} of ${T.open.length} open trades are below your buy price${deep ? `; the deepest is ${esc(deep.t.k.replace(/\.NS$/, ''))} at ${deep.d.toFixed(1)}%` : ''}. With no stop-loss, money stays locked in these until they recover.</p>` : '';
+    const addForm = `<form id="tform" class="mform" style="margin-top:10px"><label>Symbol<input name="sym" placeholder="e.g. ENGINERSIN" autocapitalize="characters" required></label><label>Buy price (₹)<input name="buy" type="number" inputmode="decimal" step="any" min="0" required></label><label>Quantity<input name="qty" type="number" inputmode="numeric" min="1" step="1" required></label><div class="mbtns"><button class="btn" type="submit">Add trade</button></div></form>`;
+    const closedHtml = T.closed.length ? `<details class="card expl"><summary>Closed trades (${T.closed.length})</summary>${T.closed.slice().reverse().map((c, i) => `<div class="kv"><span>${esc(c.k.replace(/\.NS$/, ''))} · ${c.qty} × ₹${n2(c.buy)} → ₹${n2(c.sell)}</span><b class="${cls(c.sell - c.buy)}">${rs((c.sell - c.buy) * c.qty)} (${pct((c.sell / c.buy - 1) * 100)})</b></div>`).join('')}</details>` : '';
+    const form = `<details class="card expl"><summary>Settings (saved in this browser)</summary><form id="haform" class="mform">${HFIELDS.map(([k, l, stp]) => `<label>${l}<input name="${k}" type="number" inputmode="decimal" step="${stp}" min="0" value="${P[k]}"></label>`).join('')}
+      <div class="mbtns"><button class="btn" type="submit">Save</button><button class="btn" type="button" data-hareset>Reset to defaults</button></div></form></details>`;
+    const fl = ['Last month’s HA candle is green (HA-Close above HA-Open)', 'This month’s HA-Open equals HA-Low (no lower wick)', 'This month’s HA-High above last month’s', `Monthly HA-High below ₹${P.hmax.toLocaleString('en-IN')}`, `Daily close below ₹${P.pmax.toLocaleString('en-IN')}`, `Daily close above ₹${P.pmin}`];
+    const how = `<details class="card expl"><summary>What this tab does</summary>
+      <p><b>Step 1, your Chartink screener.</b> Nifty 500 stocks that pass all six filters, using monthly Heikin-Ashi (HA) candles:</p>
+      ${fl.map((t, i) => `<p style="margin:4px 0 0">• ${t}: <b>${R.cnt[i]}</b> of ${R.N} stocks</p>`).join('')}
+      <p><b>Step 2, your own checks.</b> At least ${P.streak} months in a row of higher HA-Highs (counting this month), and on the daily chart the 21 EMA above the 34 EMA with price above the 34 EMA and at or above the 21 EMA.</p>
+      <p><b>Step 3, entry.</b> BUY ZONE means price is within ${P.near}% above its 21 EMA (or up to ${P.below}% below it). Further above is WAIT for a pullback. Targets show prices ${P.tgt1}% and ${P.tgt2}% above today's price.</p>
+      <p><b>Trades.</b> Add what you buy. The tab shows open profit, flags SELL ZONE at ${P.tgt1}% and TARGET at ${P.tgt2}%, and keeps a running total of profit booked. Tap Sell to log a sale (the price box starts at today's price).</p>
+      <p><b>Limits.</b> Prices are from the daily data update, not live. Chartink may show slightly different stocks, because its HA history and data source differ. Compare the first few runs. With no stop-loss, a stock that keeps falling ties up capital; keep an eye on the “below your buy price” count. Not investment advice.</p></details>`;
+    return `<div class="row"><div><h1>HA Monthly</h1><p class="sub" style="margin:0">Your Heikin-Ashi monthly screener, checked against your own rules, with a tracker for your trades.</p></div></div>${tiles}${approx}
+      <div class="row section"><h2>Buy zone now (${buy.length})</h2></div>
+      <div class="list">${buy.length ? rowsHtml(buy, true) : '<div class="empty">Nothing is near its 21 EMA right now. Check the waiting list.</div>'}</div>
+      ${wait.length ? `<div class="row section"><h2>Waiting for a pullback (${wait.length})</h2></div><div class="list">${rowsHtml(wait, true)}</div>` : ''}
+      <div class="row section"><h2>My trades</h2></div><div class="list">${tradeRows()}</div>${note}${addForm}${closedHtml}
+      ${other.length ? `<details class="card expl" style="margin-top:12px"><summary>On the screener but failing your checks (${other.length})</summary><div class="list" style="margin-top:8px">${rowsHtml(other, false)}</div></details>` : ''}
+      ${form}${how}`;
+  }
+
   /* ----- momentum picks (Top 10 screen, same rules as the Google Sheet v3) ----- */
   const MK = 'ssd.mom.v1', HK = 'ssd.hold.v1';
   const MDEF = { capital: 200000, n: 10, w12: 0.5, maxDist: 20, minCr: 5, buffer: 25, maxW: 15, riskOff: 50, cap: 10000, risk: 1, stopX: 3, minStop: 6, maxExt: 8, tolBelow: 2 };
@@ -1357,7 +1471,7 @@ window.SSD = window.SSD || {};
       <p class="mut" style="font-size:12.5px;margin-top:10px">Earnings growth here is index level ÷ P/E over 12 months, an approximation of profit change. It is not adjusted for index rebalancing. Not investment advice.</p>`;
   }
 
-  const VIEWS = { momentum: viewMomentum, value: viewValue, dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, stocks: viewStocks, etfs: viewETFs, watchlist: viewWatchlist, alerts: viewAlerts };
+  const VIEWS = { ha: viewHA, momentum: viewMomentum, value: viewValue, dashboard: viewDashboard, sectors: viewSectors, rotation: viewRotation, ideas: viewIdeas, stocks: viewStocks, etfs: viewETFs, watchlist: viewWatchlist, alerts: viewAlerts };
 
   /* ---------------- chart modal ---------------- */
   function drawChart(ser, days) {
@@ -1463,6 +1577,7 @@ window.SSD = window.SSD || {};
       compute();
       for (const w of st.watch) if (!st.series.has(w.k) && !st.demo) { const r = await S.data.loadExtra(w.k); if (r) { const a = S.data.alignTo(r, st.D); if (a) st.series.set(w.k, a); } }
       genAlerts();
+      S.data.loadMonthly().then(v => { st.mon = v; st.monTried = true; if (st.route === 'ha') render(); });
       S.data.loadValuation().then(v => { st.val = v; st.valTried = true; if (st.route === 'value') render(); });
     } catch (e) { console.error(e); toast('Something went wrong while loading data.'); }
     st.loading = false; $('#refresh').classList.remove('spin'); bar.hidden = true;
@@ -1522,6 +1637,14 @@ window.SSD = window.SSD || {};
     if ((el = up('[data-tf]'))) { st.tf = el.dataset.tf; render(); return; }
     if ((el = up('[data-chip]'))) { const [g, v] = el.dataset.chip.split('|'); if (g === 'idea') st.ideaF = v; if (g === 'ecat') st.ecat = v; render(); return; }
     if ((el = up('[data-rot]'))) { st.rotView = el.dataset.rot; render(); return; }
+    if ((el = up('[data-tsell]'))) {
+      const t = st.trades.open[+el.dataset.tsell], x = t && st.stocks.get(t.k); if (!t) return;
+      const v = prompt('Sell price for ' + t.k.replace(/\.NS$/, '') + ' (₹)', x ? x.m.last.toFixed(2) : ''); const sp = parseFloat(v);
+      if (!isFinite(sp) || sp <= 0) return;
+      st.trades.closed.push({ k: t.k, buy: t.buy, sell: sp, qty: t.qty, t: t.t, ts: Date.now() }); st.trades.open.splice(+el.dataset.tsell, 1); saveTr(); render(); toast('Sale logged'); return;
+    }
+    if ((el = up('[data-tdel]'))) { if (confirm('Remove this trade without recording a sale?')) { st.trades.open.splice(+el.dataset.tdel, 1); saveTr(); render(); } return; }
+    if (up('[data-hareset]')) { st.ha = Object.assign({}, HDEF); jset(HAK, {}); render(); toast('Settings reset'); return; }
     if ((el = up('[data-hold]'))) { e.stopPropagation(); const k = el.dataset.hold; st.hold.has(k) ? st.hold.delete(k) : st.hold.add(k); jset(HK, [...st.hold]); render(); return; }
     if (up('[data-momreset]')) { st.mom = Object.assign({}, MDEF); jset(MK, {}); render(); toast('Settings reset'); return; }
     if ((el = up('[data-vsel]'))) { st.valSel = el.dataset.vsel; render(); return; }
@@ -1546,6 +1669,17 @@ window.SSD = window.SSD || {};
   });
   document.addEventListener('submit', e => {
     const f = e.target;
+    if (f.id === 'haform') {
+      e.preventDefault(); const d = new FormData(f);
+      HFIELDS.forEach(([k]) => { const n = parseFloat(d.get(k)); if (isFinite(n) && n >= 0) st.ha[k] = n; });
+      st.ha.slots = Math.max(1, Math.round(st.ha.slots)); st.ha.streak = Math.max(1, Math.round(st.ha.streak)); st.ha.capital = Math.max(1000, st.ha.capital); jset(HAK, st.ha); render(); toast('Saved');
+    }
+    if (f.id === 'tform') {
+      e.preventDefault(); const d = new FormData(f), sym = String(d.get('sym')).trim().toUpperCase().replace(/\s+/g, ''), buy = parseFloat(d.get('buy')), qty = parseInt(d.get('qty'), 10), key = sym + '.NS';
+      if (!st.stocks.has(key)) { toast(sym + ' is not in the Nifty 500 list.'); return; }
+      if (!(buy > 0) || !(qty > 0)) { toast('Enter a buy price and quantity.'); return; }
+      st.trades.open.push({ k: key, buy, qty, t: Date.now() }); saveTr(); render(); toast('Trade added');
+    }
     if (f.id === 'momform') {
       e.preventDefault(); const d = new FormData(f);
       MFIELDS.forEach(([k]) => { const n = parseFloat(d.get(k)); if (isFinite(n) && n >= 0) st.mom[k] = n; });
